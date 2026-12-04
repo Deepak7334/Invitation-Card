@@ -63,7 +63,7 @@
     setText("galleryYear", cfg.galleryYear);
     setText("galleryTitle", cfg.galleryTitle);
 
-    // Side Portraits on First Page
+    // Side Portraits on First Page (Luminous Sapphire & Gold Glass Style)
     const makePortraitSvg = (roleLabel, name, bgStart, bgEnd) => {
       const svg = `
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 320">
@@ -72,13 +72,18 @@
               <stop offset="0%" stop-color="${bgStart}"/>
               <stop offset="100%" stop-color="${bgEnd}"/>
             </linearGradient>
+            <radialGradient id="halo" cx="50%" cy="40%" r="55%">
+              <stop offset="0%" stop-color="rgba(255,232,163,0.35)"/>
+              <stop offset="100%" stop-color="rgba(255,232,163,0)"/>
+            </radialGradient>
           </defs>
           <rect width="240" height="320" fill="url(#pbg)"/>
-          <circle cx="120" cy="128" r="76" fill="none" stroke="#F3D98B" stroke-width="1.4" stroke-dasharray="4 4" opacity="0.55"/>
-          <circle cx="120" cy="108" r="30" fill="#F3D98B" opacity="0.9"/>
-          <path d="M68,224 C68,162 172,162 172,224 Z" fill="#F3D98B" opacity="0.86"/>
-          <text x="120" y="264" text-anchor="middle" fill="#FFF9EE" font-family="Georgia, serif" font-size="14" letter-spacing="2">${roleLabel}</text>
-          <text x="120" y="288" text-anchor="middle" fill="#F3D98B" font-family="Georgia, serif" font-size="20" font-style="italic">${name}</text>
+          <circle cx="120" cy="128" r="95" fill="url(#halo)"/>
+          <circle cx="120" cy="128" r="70" fill="none" stroke="#FFE8A3" stroke-width="1.2" stroke-dasharray="4 4" opacity="0.5"/>
+          <circle cx="120" cy="108" r="28" fill="#FFE8A3" opacity="0.92"/>
+          <path d="M72,220 C72,162 168,162 168,220 Z" fill="#FFE8A3" opacity="0.88"/>
+          <text x="120" y="262" text-anchor="middle" fill="#64DFDF" font-family="monospace" font-size="11" letter-spacing="2">&lt;${roleLabel} /&gt;</text>
+          <text x="120" y="288" text-anchor="middle" fill="#FFE8A3" font-family="Georgia, serif" font-size="22" font-style="italic">${name}</text>
         </svg>`;
       return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg)}`;
     };
@@ -86,10 +91,10 @@
     const groomImg = document.getElementById("groomPortraitImg");
     const brideImg = document.getElementById("bridePortraitImg");
     if (groomImg) {
-      groomImg.src = cfg.groomPhotoUrl || makePortraitSvg("GROOM", cfg.groomName, "#8E1426", "#450610");
+      groomImg.src = cfg.groomPhotoUrl || makePortraitSvg("GROOM", cfg.groomName, "#1B2554", "#0A0E24");
     }
     if (brideImg) {
-      brideImg.src = cfg.bridePhotoUrl || makePortraitSvg("BRIDE", cfg.brideName, "#9E1B32", "#520916");
+      brideImg.src = cfg.bridePhotoUrl || makePortraitSvg("BRIDE", cfg.brideName, "#222C62", "#0D122C");
     }
     setText("groomPortraitCaption", `आयुष्मान् • ${cfg.groomName}`);
     setText("bridePortraitCaption", `आयुष्मती • ${cfg.brideName}`);
