@@ -1,114 +1,114 @@
 // ============================================================
-// ROYAL BIHAR / UP WEDDING INVITATION CONFIGURATION
+// ROYAL BIHAR (ROHTAS) WEDDING INVITATION CONFIGURATION
 // Edit the values below to customize names, families, & dates.
 // ============================================================
 
 const INVITATION_CONFIG = {
-  // Auspicious Header
-  invocationText: "॥ श्री गणेशाय नमः ॥",
+  // Opening Header (No religious / God names)
+  invocationText: "॥ शुभ विवाह • सस्नेह निमंत्रण ॥",
   cardTitle: "शुभ विवाह",
   monogram: "A & A",
 
-  // Couple & Family Lineage (Bihar / UP Style)
+  // Couple & Family Lineage (Rohtas, Bihar)
   groomName: "Aarav",
-  groomFullInfo: "सुपुत्र: श्रीमती मीरा देवी एवं श्री महेन्द्र सिंह\n(पटना, बिहार)",
-  groomPhotoUrl: "", // e.g. "photos/groom.jpg" (leave "" for royal illustrated portrait)
+  groomFullInfo: "सुपुत्र: श्रीमती मीरा देवी एवं श्री महेन्द्र सिंह\n(सासाराम, रोहतास, बिहार)",
+  groomPhotoUrl: "", // e.g. "photos/groom.jpg"
   brideName: "Ananya",
-  brideFullInfo: "सुपुत्री: श्रीमती सुनीता देवी एवं श्री राजेश्वर प्रसाद\n(वाराणसी, उत्तर प्रदेश)",
-  bridePhotoUrl: "", // e.g. "photos/bride.jpg" (leave "" for royal illustrated portrait)
+  brideFullInfo: "सुपुत्री: श्रीमती सुनीता देवी एवं श्री राजेश्वर प्रसाद\n(डेहरी-ऑन-सोन, रोहतास, बिहार)",
+  bridePhotoUrl: "", // e.g. "photos/bride.jpg"
 
-  // Hero Text
-  heroKicker: "सस्नेह निमंत्रण • SHUBH VIVAH",
+  // Hero Text (Professional Hinglish + Hindi)
+  heroKicker: "TOGETHER WITH OUR FAMILIES • सपरिवार आमंत्रण",
   heroSubtitle:
-    "With the heavenly blessings of Maa Vindhyavasini & elders, we cordially invite you to grace the auspicious wedding ceremony of",
-  heroDateTeaser: "14 DECEMBER 2026 • PATNA, BIHAR",
+    "बड़ों के आशीर्वाद और अपनों के प्यार के साथ, हम आपको इस पावन और खुशियों भरे विवाह समारोह में सपरिवार पधारने का सादर निमंत्रण देते हैं।",
+  heroDateTeaser: "14 DECEMBER 2026 • SASARAM, ROHTAS (BIHAR)",
 
   // Story / Welcome Section
-  welcomeTitle: "Mangal Parinay",
+  welcomeTitle: "Dil Se Aamantran",
   welcomeMessage:
-    "मांगलिक अवसर पर आपकी स्नेहमयी उपस्थिति एवं आशीर्वाद हमारे परिवार के लिए परम सौभाग्य का विषय होगा। कृपया सपरिवार पधारकर नवदम्पति को शुभाशीष प्रदान करें।",
-  familiesLine: "निवेदक: सिंह एवं प्रसाद परिवार",
+    "शादी सिर्फ दो लोगों का नहीं, बल्कि दो परिवारों और अनगिनत खुशियों का मिलन है। आपकी मौजूदगी और शुभकामनाएं हमारे इस खास दिन को और भी यादगार बना देंगी। कृपया सपरिवार ज़रूर पधारें।",
+  familiesLine: "निवेदक: सिंह एवं प्रसाद परिवार • रोहतास",
 
-  // Cute Kids' Invite (बाल मनुहार - Classic Bihar / UP Touch)
-  baalManuharTitle: "बाल मनुहार",
+  // Kids' Special Invite (बाल मनुहार - Classic Bihar Touch)
+  baalManuharTitle: "बाल मनुहार • Kids' Special Invite",
   baalManuharText:
-    "\"मेरी बुआ और भैया की शादी में जलूल-जलूल आइएगा!\" — गोलू, पीहू, आरव एवं समस्त नन्हे मुन्ने",
+    "\"हमारी दीदी और भैया की शादी में जलूल-जलूल आइएगा, हमें आपका इंतज़ार रहेगा!\" — गोलू, पीहू, आरव एवं समस्त नन्हे मुन्ने",
 
   // Scratch to Reveal
   scratchTitle: "Scratch to Reveal!",
-  scratchHint: "Gently scratch the golden heart to uncover the Shubh Muhurat",
-  unionBadgeLabel: "शुभ विवाह • MUHURAT",
+  scratchHint: "Gently scratch the golden heart to see our Wedding Date & Venue",
+  unionBadgeLabel: "SHUBH VIVAH • शुभ तिथि",
   weddingDateDisplay: "14 • 12 • 2026",
   weddingDayTime: "Monday • Baraat 7:00 PM",
-  weddingCity: "Maurya Banquet & Lawns, Patna",
+  weddingCity: "Sasaram, Rohtas, Bihar",
 
   // Calendar Event (.ics) Details
   calendarEvent: {
     title: "Shubh Vivah: Aarav & Ananya",
-    description: "Cordial invitation to the auspicious wedding of Aarav & Ananya.",
-    location: "Hotel Maurya & Royal Lawns, Fraser Road, Patna, Bihar",
+    description: "Cordial invitation to the wedding celebration of Aarav & Ananya in Sasaram, Rohtas, Bihar.",
+    location: "Royal Heritage Lawn, GT Road, Sasaram, Rohtas, Bihar 821115",
     startISO: "20261214T190000",
     endISO: "20261214T235900",
   },
 
-  // Optional custom MP3 path (e.g. "shehnai.mp3"; leave "" for gentle chime)
+  // Optional custom MP3 path (leave "" for gentle chime melody)
   musicUrl: "",
 
   // Countdown Target
   countdownTargetISO: "2026-12-14T19:00:00+05:30",
 
-  // Authentic Bihar / UP Wedding Ceremonies (मांगलिक कार्यक्रम)
+  // Wedding Ceremonies (Rohtas, Bihar Style — Hinglish + Hindi)
   events: [
     {
       name: "तिलक एवं हल्दी (Tilak & Haldi)",
       date: "Saturday, Dec 12, 2026",
       time: "11:00 AM Onwards",
-      venue: "Niwas Sthan, Boring Road, Patna",
-      attire: "Yellow & Marigold Traditional",
+      venue: "Niwas Sthan, Fazalganj, Sasaram",
+      attire: "Yellow & Festive Traditional",
     },
     {
-      name: "मटकोर एवं संगीत (Matkor & Sangeet)",
+      name: "मटकोर एवं संगीत (Matkor & Sangeet Night)",
       date: "Sunday, Dec 13, 2026",
       time: "6:30 PM Onwards",
-      venue: "Royal Courtyard, Patna",
-      attire: "Festive Ethnic / Lehenga & Kurta",
+      venue: "Royal Courtyard, Sasaram, Rohtas",
+      attire: "Ethnic Glam / Lehenga & Kurta",
     },
     {
-      name: "शुभ विवाह (Baraat & Paani Grahan)",
+      name: "बारात स्वागत एवं शुभ विवाह (Wedding)",
       date: "Monday, Dec 14, 2026",
-      time: "Baraat 7:00 PM • Phere 10:30 PM",
-      venue: "Hotel Maurya & Royal Lawns, Patna",
-      attire: "Royal Banarasi / Sherwani",
+      time: "Baraat 7:00 PM • Jaimala 9:00 PM",
+      venue: "Royal Heritage Lawn, GT Road, Sasaram",
+      attire: "Royal Sherwani / Banarasi Saree",
     },
     {
       name: "प्रीतिभोज (Grand Reception)",
       date: "Tuesday, Dec 15, 2026",
       time: "7:30 PM Onwards",
-      venue: "Ganga Heritage Lawn, Patna",
-      attire: "Traditional & Indo-Western",
+      venue: "Sher-e-Bihar Banquet, Dehri-on-Sone, Rohtas",
+      attire: "Formal / Indo-Western",
     },
   ],
 
-  // Venue & Map
+  // 3D Photo Gallery (Replace src with your own photo paths like "photos/1.jpg")
+  galleryYear: "2026",
+  galleryTitle: "Yaadon Ki Jhalak • Photo Gallery",
+  galleryPhotos: [
+    { caption: "Engagement • सगाई की शाम", theme: "crimson", src: "" },
+    { caption: "Haldi • हल्दी की मस्ती", theme: "marigold", src: "" },
+    { caption: "Mehndi • मेहंदी के रंग", theme: "emerald", src: "" },
+    { caption: "Sangeet • संगीत और डांस", theme: "royal", src: "" },
+    { caption: "Jaimala • वरमाला", theme: "gold", src: "" },
+    { caption: "Shubh Vivah • खुशियों का सफर", theme: "maroon", src: "" },
+  ],
+
+  // Venue & Map (Rohtas, Bihar)
   venue: {
-    name: "Hotel Maurya & Royal Lawns",
-    address: "South Gandhi Maidan, Fraser Road, Patna, Bihar 800001",
-    mapUrl: "https://maps.google.com/?q=Hotel+Maurya+Patna+Bihar",
-    embedQuery: "Hotel Maurya, Fraser Road, Patna, Bihar",
+    name: "Royal Heritage Lawn & Banquet",
+    address: "GT Road, Near Fazalganj, Sasaram, Rohtas, Bihar 821115",
+    mapUrl: "https://maps.google.com/?q=Sasaram,Rohtas,Bihar",
+    embedQuery: "Sasaram, Rohtas, Bihar 821115",
   },
 
   // Darshanabhilashi Footer
-  darshanabhilashi: "दर्शनाभिलाषी: समस्त सिंह एवं प्रसाद परिवार, सगे-संबंधी एवं मित्रगण",
-
-  // 3D Photo Gallery (Replace src with your own photo paths like "photos/1.jpg")
-  galleryYear: "2026",
-  galleryTitle: "Photo Gallery",
-  galleryPhotos: [
-    { caption: "Engagement • सगाई", theme: "crimson", src: "" },
-    { caption: "Haldi • हल्दी की रस्म", theme: "marigold", src: "" },
-    { caption: "Mehndi • मेहंदी", theme: "emerald", src: "" },
-    { caption: "Sangeet • संगीत संध्या", theme: "royal", src: "" },
-    { caption: "Jaimala • जयमाला", theme: "gold", src: "" },
-    { caption: "Shubh Vivah • शुभ विवाह", theme: "maroon", src: "" },
-  ],
+  darshanabhilashi: "दर्शनाभिलाषी: समस्त सिंह एवं प्रसाद परिवार, रिश्तेदार एवं प्रिय मित्रगण (रोहतास, बिहार)",
 };

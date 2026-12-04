@@ -728,6 +728,37 @@
     });
   }
 
+  // ----------------------------------------------------------
+  // 11. Smooth Scroll-Reveal Observer
+  // ----------------------------------------------------------
+  function initScrollReveal() {
+    const sections = document.querySelectorAll(
+      ".story-section, .scratch-section, .countdown-section, .events-section, .gallery-section, .venue-section, .rsvp-section"
+    );
+    if (!sections.length) return;
+
+    sections.forEach((sec) => sec.classList.add("reveal-section"));
+
+    if (!("IntersectionObserver" in window)) {
+      sections.forEach((sec) => sec.classList.add("is-visible"));
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            observer.unobserve(entry.target);
+          }
+        }
+      },
+      { threshold: 0.12 }
+    );
+
+    sections.forEach((sec) => observer.observe(sec));
+  }
+
   // Initialize
   applyConfig();
   initSparkles();
@@ -737,4 +768,5 @@
   renderEvents();
   initGallery();
   initRsvp();
+  initScrollReveal();
 })();
