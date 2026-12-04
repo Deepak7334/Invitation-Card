@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Aarav &amp; Meera — Wedding Invitation</title>
+  <title>शुभ विवाह — Aarav &amp; Ananya</title>
 
-  <!-- Google Fonts -->
+  <!-- Google Fonts (English Calligraphy/Serif + Devanagari Hindi Support) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,600&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Montserrat:wght@400;500;600&family=Noto+Serif+Devanagari:wght@400;600;700&display=swap"
     rel="stylesheet"
   />
 
@@ -17,218 +17,171 @@
 </head>
 <body>
   <div class="invitation-shell" id="invitationShell">
-    <!-- Floating Gold Dust Particles -->
+    <!-- Floating Gold Sparkle Particles -->
     <canvas id="sparkleCanvas" class="sparkle-canvas" aria-hidden="true"></canvas>
 
     <!-- ===================================================== -->
-    <!-- STEP 1A: SEALED ENVELOPE OVERLAY                      -->
+    <!-- ROYAL MAROON & GOLD WAX-SEAL ENVELOPE OVERLAY         -->
     <!-- ===================================================== -->
-    <div class="envelope-overlay" id="envelopeOverlay" role="button" tabindex="0" aria-label="Tap wax seal to open wedding invitation">
+    <div class="envelope-overlay" id="envelopeOverlay" role="button" tabindex="0" aria-label="Tap royal wax seal to open wedding invitation">
       <div class="envelope-door envelope-door--left">
+        <div class="door-mandala" aria-hidden="true"></div>
         <div class="door-trim"></div>
       </div>
       <div class="envelope-door envelope-door--right">
+        <div class="door-mandala" aria-hidden="true"></div>
         <div class="door-trim"></div>
       </div>
 
-      <!-- Wax Seal Button -->
+      <!-- Royal Gold Wax Seal -->
       <div class="wax-seal-wrapper" id="waxSealBtn">
         <div class="wax-seal-glow"></div>
         <svg class="wax-seal-svg" viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
           <defs>
             <radialGradient id="waxGold" cx="35%" cy="30%" r="70%">
-              <stop offset="0%" stop-color="#F6E3B4" />
-              <stop offset="35%" stop-color="#D4AF6A" />
-              <stop offset="75%" stop-color="#AA823E" />
-              <stop offset="100%" stop-color="#7D5C24" />
+              <stop offset="0%" stop-color="#FFF0B8" />
+              <stop offset="35%" stop-color="#E0B653" />
+              <stop offset="75%" stop-color="#B08126" />
+              <stop offset="100%" stop-color="#755010" />
             </radialGradient>
             <radialGradient id="waxInner" cx="40%" cy="35%" r="65%">
-              <stop offset="0%" stop-color="#C89E52" />
-              <stop offset="70%" stop-color="#9A7230" />
-              <stop offset="100%" stop-color="#73531E" />
+              <stop offset="0%" stop-color="#9A1B2E" />
+              <stop offset="75%" stop-color="#6B0E1D" />
+              <stop offset="100%" stop-color="#4A0712" />
             </radialGradient>
             <filter id="sealShadow" x="-20%" y="-20%" width="140%" height="140%">
-              <feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#3E2B11" flood-opacity="0.38" />
+              <feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#1E0408" flood-opacity="0.55" />
             </filter>
           </defs>
-          <!-- Organic wax blob -->
           <path
             filter="url(#sealShadow)"
             fill="url(#waxGold)"
             d="M80,10 C96,9 110,16 123,23 C136,30 147,42 150,57 C154,72 151,88 147,103 C142,118 133,133 119,141 C105,149 88,151 72,150 C56,149 41,142 29,131 C17,120 11,104 10,88 C9,72 13,56 21,42 C29,28 42,18 57,13 C65,10 72,10 80,10 Z"
           />
-          <!-- Embossed outer rim -->
-          <circle cx="80" cy="80" r="50" fill="url(#waxInner)" stroke="#EBD29D" stroke-width="1.5" stroke-opacity="0.7" />
-          <circle cx="80" cy="80" r="44" fill="none" stroke="#6A4A18" stroke-width="1" stroke-opacity="0.5" />
-          <!-- Botanical tiny leaves around rim -->
-          <circle cx="80" cy="36" r="1.8" fill="#F2DCAB" />
-          <circle cx="80" cy="124" r="1.8" fill="#F2DCAB" />
+          <circle cx="80" cy="80" r="50" fill="url(#waxInner)" stroke="#F6DC92" stroke-width="1.8" />
+          <circle cx="80" cy="80" r="43" fill="none" stroke="#E0B653" stroke-width="0.9" stroke-dasharray="3 3" />
         </svg>
-        <span class="wax-monogram" id="waxMonogram">A &amp; M</span>
-        <span class="tap-hint">Tap to Open</span>
+        <span class="wax-monogram" id="waxMonogram">A &amp; A</span>
+        <span class="tap-hint">Tap to Open • खोलें</span>
       </div>
     </div>
 
     <!-- ===================================================== -->
-    <!-- MAIN SCROLLABLE INVITATION CONTENT                    -->
+    <!-- MAIN INVITATION CONTENT                               -->
     <!-- ===================================================== -->
     <main class="invitation-content" id="invitationContent">
-      <!-- STEP 1B: DRAPED CURTAINS & HERO SECTION -->
+      <!-- HERO SECTION WITH MARIGOLD TORAN & JHAROKHA ARCH -->
       <section class="hero-section" id="heroSection">
-        <!-- Draped Silk Curtains at Top -->
-        <div class="curtains-top" aria-hidden="true">
-          <svg class="curtain-svg curtain-svg--left" viewBox="0 0 260 220" preserveAspectRatio="none">
+        <!-- Royal Marigold & Mango-Leaf Toran (Garland) -->
+        <div class="toran-banner" aria-hidden="true">
+          <svg viewBox="0 0 1200 110" preserveAspectRatio="none">
             <defs>
-              <linearGradient id="silkLeft" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stop-color="#E8DCCB" />
-                <stop offset="45%" stop-color="#F6EFE6" />
-                <stop offset="75%" stop-color="#DFD0BC" />
-                <stop offset="100%" stop-color="#CBB9A1" />
+              <linearGradient id="marigoldA" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#FFB703" />
+                <stop offset="100%" stop-color="#E85D04" />
               </linearGradient>
             </defs>
-            <path d="M0,0 L260,0 C205,40 130,85 75,145 C40,183 18,205 0,220 Z" fill="url(#silkLeft)" opacity="0.95" />
-            <path d="M0,0 L210,0 C160,42 98,90 48,150 C25,177 10,195 0,205 Z" fill="#EFE4D6" opacity="0.55" />
-            <path d="M0,0 L145,0 C105,40 62,88 26,142 C12,163 4,175 0,185 Z" fill="#DFCEBA" opacity="0.45" />
-          </svg>
-          <svg class="curtain-svg curtain-svg--right" viewBox="0 0 260 220" preserveAspectRatio="none">
-            <defs>
-              <linearGradient id="silkRight" x1="100%" y1="0%" x2="0%" y2="100%">
-                <stop offset="0%" stop-color="#E8DCCB" />
-                <stop offset="45%" stop-color="#F6EFE6" />
-                <stop offset="75%" stop-color="#DFD0BC" />
-                <stop offset="100%" stop-color="#CBB9A1" />
-              </linearGradient>
-            </defs>
-            <path d="M260,0 L0,0 C55,40 130,85 185,145 C220,183 242,205 260,220 Z" fill="url(#silkRight)" opacity="0.95" />
-            <path d="M260,0 L50,0 C100,42 162,90 212,150 C235,177 250,195 260,205 Z" fill="#EFE4D6" opacity="0.55" />
-            <path d="M260,0 L115,0 C155,40 198,88 234,142 C248,163 256,175 260,185 Z" fill="#DFCEBA" opacity="0.45" />
+            <!-- Draped garland curves -->
+            <path d="M0,10 Q150,75 300,14 Q450,75 600,14 Q750,75 900,14 Q1050,75 1200,10" fill="none" stroke="#2D6A4F" stroke-width="6" />
+            <path d="M0,10 Q150,75 300,14 Q450,75 600,14 Q750,75 900,14 Q1050,75 1200,10" fill="none" stroke="#F4A261" stroke-width="3" stroke-dasharray="14 14" />
+            <!-- Hanging marigold & bell drops -->
+            <g fill="url(#marigoldA)">
+              <circle cx="150" cy="46" r="10" />
+              <circle cx="150" cy="64" r="7" fill="#D00000" />
+              <circle cx="450" cy="46" r="10" />
+              <circle cx="450" cy="64" r="7" fill="#D00000" />
+              <circle cx="750" cy="46" r="10" />
+              <circle cx="750" cy="64" r="7" fill="#D00000" />
+              <circle cx="1050" cy="46" r="10" />
+              <circle cx="1050" cy="64" r="7" fill="#D00000" />
+              <circle cx="300" cy="22" r="8" fill="#FFB703" />
+              <circle cx="600" cy="22" r="11" fill="#D00000" />
+              <circle cx="900" cy="22" r="8" fill="#FFB703" />
+            </g>
           </svg>
         </div>
 
-        <!-- Ornamental Crest -->
-        <div class="hero-inner">
-          <div class="crest-ornament" aria-hidden="true">
-            <svg viewBox="0 0 120 44" width="96" height="36">
-              <path d="M10,22 Q35,8 60,22 Q85,36 110,22" fill="none" stroke="#C6A467" stroke-width="1.2" />
-              <path d="M25,22 Q45,32 60,22 Q75,12 95,22" fill="none" stroke="#C6A467" stroke-width="0.9" opacity="0.7" />
-              <circle cx="60" cy="22" r="3.5" fill="#C6A467" />
-              <circle cx="44" cy="22" r="1.5" fill="#C6A467" />
-              <circle cx="76" cy="22" r="1.5" fill="#C6A467" />
-            </svg>
+        <div class="jharokha-frame">
+          <div class="hero-inner">
+            <!-- Ganesh Ji & Swastik Auspicious Crest -->
+            <div class="ganesh-crest" aria-hidden="true">
+              <svg viewBox="0 0 80 80" width="64" height="64">
+                <circle cx="40" cy="40" r="36" fill="rgba(212, 175, 55, 0.12)" stroke="#D4AF37" stroke-width="1.4" />
+                <circle cx="40" cy="40" r="30" fill="none" stroke="#D4AF37" stroke-width="0.8" stroke-dasharray="3 3" />
+                <!-- Stylized Sacred Om / Kalash Motif -->
+                <path d="M28,50 C28,39 34,34 40,34 C46,34 52,39 52,50 Z" fill="#D4AF37" opacity="0.88" />
+                <circle cx="40" cy="26" r="7" fill="#9A1B2E" stroke="#D4AF37" stroke-width="1.4" />
+                <path d="M24,33 Q40,24 56,33" fill="none" stroke="#2D6A4F" stroke-width="2.5" stroke-linecap="round" />
+                <path d="M32,54 L48,54" stroke="#9A1B2E" stroke-width="2" stroke-linecap="round" />
+              </svg>
+            </div>
+
+            <p class="invocation-hindi" id="invocationText">॥ श्री गणेशाय नमः ॥</p>
+            <p class="hero-kicker" id="heroKicker">सस्नेह निमंत्रण • SHUBH VIVAH</p>
+
+            <!-- Couple Names + Family Lineage -->
+            <div class="couple-showcase">
+              <div class="partner-block">
+                <span class="partner-tag">आयुष्मान् • GROOM</span>
+                <h1 class="couple-name" id="groomName">Aarav</h1>
+                <p class="partner-parents" id="groomFullInfo">सुपुत्र: श्रीमती मीरा देवी एवं श्री महेन्द्र सिंह</p>
+              </div>
+
+              <div class="vivah-badge" aria-hidden="true">
+                <span>संग</span>
+              </div>
+
+              <div class="partner-block">
+                <span class="partner-tag">आयुष्मती • BRIDE</span>
+                <h1 class="couple-name" id="brideName">Ananya</h1>
+                <p class="partner-parents" id="brideFullInfo">सुपुत्री: श्रीमती सुनीता देवी एवं श्री राजेश्वर प्रसाद</p>
+              </div>
+            </div>
+
+            <p class="hero-subtitle" id="heroSubtitle">
+              With the heavenly blessings of Maa Vindhyavasini &amp; elders, we cordially invite you to grace the auspicious wedding ceremony
+            </p>
+            <p class="hero-date-teaser" id="heroDateTeaser">14 DECEMBER 2026 • PATNA, BIHAR</p>
+
+            <a href="#nextSection" class="pill-btn" id="seeDetailsBtn">
+              <span>SEE INVITATION</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M6 9l6 6 6-6" />
+              </svg>
+            </a>
           </div>
-
-          <p class="hero-kicker" id="heroKicker">TOGETHER WITH THEIR FAMILIES</p>
-
-          <h1 class="couple-names">
-            <span class="couple-name" id="groomName">Aarav</span>
-            <span class="couple-amp">&amp;</span>
-            <span class="couple-name" id="brideName">Meera</span>
-          </h1>
-
-          <p class="hero-subtitle" id="heroSubtitle">
-            Request the honour of your presence at the celebration of their marriage
-          </p>
-
-          <p class="hero-date-teaser" id="heroDateTeaser">DECEMBER 14, 2026 • UDAIPUR</p>
-
-          <a href="#nextSection" class="pill-btn" id="seeDetailsBtn">
-            <span>SEE DETAILS</span>
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-              <path d="M6 9l6 6 6-6" />
-            </svg>
-          </a>
-        </div>
-
-        <!-- Botanical Floral Corner Framing -->
-        <div class="floral-corner floral-corner--left" aria-hidden="true">
-          <svg viewBox="0 0 180 180" xmlns="http://www.w3.org/2000/svg">
-            <!-- Eucalyptus & Sage leaves -->
-            <g fill="#8A9A82" opacity="0.78">
-              <ellipse cx="38" cy="145" rx="22" ry="9" transform="rotate(-35 38 145)" />
-              <ellipse cx="64" cy="158" rx="20" ry="8" transform="rotate(-15 64 158)" />
-              <ellipse cx="22" cy="112" rx="19" ry="8" transform="rotate(-65 22 112)" />
-              <ellipse cx="95" cy="166" rx="18" ry="7" transform="rotate(8 95 166)" />
-            </g>
-            <!-- Gold sprigs -->
-            <path d="M12,170 Q45,120 90,115" fill="none" stroke="#C6A467" stroke-width="1.3" />
-            <circle cx="90" cy="115" r="2.5" fill="#C6A467" />
-            <circle cx="72" cy="122" r="2" fill="#C6A467" />
-            <!-- Cream Roses -->
-            <g transform="translate(32,148)">
-              <circle r="20" fill="#F4ECE1" stroke="#D9C8B2" stroke-width="1" />
-              <circle r="13" fill="#FAF5EE" stroke="#DFD0BC" stroke-width="0.9" />
-              <path d="M-6,-2 Q0,-9 6,-2 Q2,6 -6,-2 Z" fill="#E6D5BE" />
-            </g>
-            <g transform="translate(68,162)">
-              <circle r="14" fill="#F7F0E6" stroke="#D9C8B2" stroke-width="0.9" />
-              <circle r="8" fill="#EFE4D4" />
-            </g>
-          </svg>
-        </div>
-
-        <div class="floral-corner floral-corner--right" aria-hidden="true">
-          <svg viewBox="0 0 180 180" xmlns="http://www.w3.org/2000/svg">
-            <g fill="#8A9A82" opacity="0.78">
-              <ellipse cx="142" cy="145" rx="22" ry="9" transform="rotate(35 142 145)" />
-              <ellipse cx="116" cy="158" rx="20" ry="8" transform="rotate(15 116 158)" />
-              <ellipse cx="158" cy="112" rx="19" ry="8" transform="rotate(65 158 112)" />
-              <ellipse cx="85" cy="166" rx="18" ry="7" transform="rotate(-8 85 166)" />
-            </g>
-            <path d="M168,170 Q135,120 90,115" fill="none" stroke="#C6A467" stroke-width="1.3" />
-            <circle cx="90" cy="115" r="2.5" fill="#C6A467" />
-            <circle cx="108" cy="122" r="2" fill="#C6A467" />
-            <g transform="translate(148,148)">
-              <circle r="20" fill="#F4ECE1" stroke="#D9C8B2" stroke-width="1" />
-              <circle r="13" fill="#FAF5EE" stroke="#DFD0BC" stroke-width="0.9" />
-              <path d="M-6,-2 Q0,-9 6,-2 Q2,6 -6,-2 Z" fill="#E6D5BE" />
-            </g>
-            <g transform="translate(112,162)">
-              <circle r="14" fill="#F7F0E6" stroke="#D9C8B2" stroke-width="0.9" />
-              <circle r="8" fill="#EFE4D4" />
-            </g>
-          </svg>
         </div>
       </section>
 
-      <!-- ===================================================== -->
-      <!-- STEP 2A: WELCOME / STORY SECTION                      -->
-      <!-- ===================================================== -->
+      <!-- WELCOME / MANGAL PARINAY & BAAL MANUHAR -->
       <section class="story-section" id="nextSection">
-        <div class="section-ornament" aria-hidden="true">
-          <svg viewBox="0 0 120 24" width="100" height="20">
-            <path d="M5,12 L45,12 M75,12 L115,12" stroke="#C6A467" stroke-width="1" opacity="0.7" />
-            <path d="M52,12 Q60,3 68,12 Q60,21 52,12 Z" fill="none" stroke="#C6A467" stroke-width="1.2" />
-            <circle cx="60" cy="12" r="2.2" fill="#C6A467" />
-          </svg>
-        </div>
+        <p class="section-kicker" id="familiesLine">निवेदक: सिंह एवं प्रसाद परिवार</p>
+        <h2 class="section-script-title" id="welcomeTitle">Mangal Parinay</h2>
+        <p class="story-message" id="welcomeMessage"></p>
 
-        <p class="section-kicker" id="familiesLine">SHARMA &amp; KAPOOR FAMILIES</p>
-        <h2 class="section-script-title" id="welcomeTitle">With Joyful Hearts</h2>
-        <p class="story-message" id="welcomeMessage">
-          Two souls, one journey. Surrounded by the love of our families and closest friends, we are beginning our forever. We would be truly honoured to have you bless us with your presence.
-        </p>
+        <!-- Classic Bihar / UP Kids' Invite Box -->
+        <div class="baal-manuhar-card">
+          <span class="baal-title" id="baalManuharTitle">बाल मनुहार</span>
+          <p class="baal-text" id="baalManuharText"></p>
+        </div>
       </section>
 
-      <!-- ===================================================== -->
-      <!-- STEP 2B: INTERACTIVE SCRATCH TO REVEAL HEART          -->
-      <!-- ===================================================== -->
+      <!-- INTERACTIVE SCRATCH TO REVEAL -->
       <section class="scratch-section" id="scratchSection">
         <h2 class="section-script-title" id="scratchTitle">Scratch to Reveal!</h2>
-        <p class="scratch-hint" id="scratchHint">Gently scratch the heart to uncover our wedding date</p>
+        <p class="scratch-hint" id="scratchHint">Gently scratch the golden heart to uncover the Shubh Muhurat</p>
 
         <div class="scratch-stage" id="scratchStage">
-          <!-- Revealed Date Badge Underneath -->
           <div class="union-badge" aria-live="polite">
             <div class="union-badge-inner">
-              <span class="union-kicker" id="unionBadgeLabel">OUR AUSPICIOUS UNION</span>
+              <span class="union-kicker" id="unionBadgeLabel">शुभ विवाह • MUHURAT</span>
               <span class="union-divider" aria-hidden="true"></span>
               <strong class="union-date" id="weddingDateDisplay">14 • 12 • 2026</strong>
-              <span class="union-time" id="weddingDayTime">Monday, 7:00 PM Onwards</span>
-              <span class="union-city" id="weddingCity">The Oberoi Udaivilas, Udaipur</span>
+              <span class="union-time" id="weddingDayTime">Monday • Baraat 7:00 PM</span>
+              <span class="union-city" id="weddingCity">Maurya Banquet &amp; Lawns, Patna</span>
             </div>
           </div>
 
-          <!-- Scratchable Sage-Green Metallic Heart Canvas -->
           <canvas
             id="scratchCanvas"
             class="scratch-canvas"
@@ -249,11 +202,9 @@
         </button>
       </section>
 
-      <!-- ===================================================== -->
-      <!-- STEP 3A: COUNTDOWN & WEDDING EVENTS                   -->
-      <!-- ===================================================== -->
+      <!-- LIVE COUNTDOWN -->
       <section class="countdown-section" id="countdownSection">
-        <p class="section-kicker">COUNTING DOWN THE DAYS</p>
+        <p class="section-kicker">शुभ घड़ी की प्रतीक्षा • COUNTDOWN</p>
         <div class="countdown-grid" id="countdownGrid" aria-live="polite">
           <div class="countdown-box">
             <span class="countdown-num" id="cdDays">00</span>
@@ -274,25 +225,22 @@
         </div>
       </section>
 
+      <!-- WEDDING EVENTS (मांगलिक कार्यक्रम) -->
       <section class="events-section" id="eventsSection">
-        <p class="section-kicker">WEDDING ITINERARY</p>
+        <p class="section-kicker">मांगलिक कार्यक्रम • WEDDING ITINERARY</p>
         <h2 class="section-script-title">The Celebrations</h2>
         <div class="events-list" id="eventsList"></div>
       </section>
 
-      <!-- ===================================================== -->
-      <!-- STEP 3B: VENUE & DIRECTIONS                           -->
-      <!-- ===================================================== -->
+      <!-- VENUE & DIRECTIONS (विवाह स्थल) -->
       <section class="venue-section" id="venueSection">
-        <p class="section-kicker">LOCATION</p>
+        <p class="section-kicker">विवाह स्थल • LOCATION</p>
         <h2 class="section-script-title">The Venue</h2>
         <div class="venue-card">
-          <h3 class="venue-name" id="venueName">The Oberoi Udaivilas</h3>
-          <p class="venue-address" id="venueAddress">
-            Haridasji Ki Magri, Mulla Talai, Udaipur, Rajasthan 313001
-          </p>
+          <h3 class="venue-name" id="venueName">Hotel Maurya &amp; Royal Lawns</h3>
+          <p class="venue-address" id="venueAddress">South Gandhi Maidan, Fraser Road, Patna, Bihar 800001</p>
           <a
-            href="https://maps.google.com/?q=The+Oberoi+Udaivilas+Udaipur"
+            href="https://maps.google.com/?q=Hotel+Maurya+Patna+Bihar"
             target="_blank"
             rel="noopener noreferrer"
             class="pill-btn"
@@ -307,42 +255,42 @@
         </div>
       </section>
 
-      <!-- ===================================================== -->
-      <!-- STEP 4: RSVP & FOOTER                                 -->
-      <!-- ===================================================== -->
+      <!-- RSVP -->
       <section class="rsvp-section" id="rsvpSection">
-        <p class="section-kicker">KINDLY REPLY</p>
+        <p class="section-kicker">कृपया उत्तर दें • KINDLY REPLY</p>
         <h2 class="section-script-title">R.S.V.P.</h2>
-        <p class="rsvp-subtitle">Please confirm your presence by November 25, 2026</p>
+        <p class="rsvp-subtitle">Please confirm your presence so we can welcome you warmly</p>
 
         <form class="rsvp-form" id="rsvpForm">
           <div class="form-group">
-            <label for="guestName">Full Name</label>
-            <input type="text" id="guestName" name="guestName" placeholder="e.g. Rohan &amp; Ananya" required />
+            <label for="guestName">Full Name / परिवार का नाम</label>
+            <input type="text" id="guestName" name="guestName" placeholder="e.g. Shri Ramesh Kumar &amp; Family" required />
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="attendance">Will you attend?</label>
+              <select id="attendance" name="attendance" required>
+                <option value="attending">Joyfully Accepts (सपरिवार आएंगे)</option>
+                <option value="declining">Regretfully Declines</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="guestCount">Number of Guests</label>
+              <select id="guestCount" name="guestCount">
+                <option value="1">1 Guest</option>
+                <option value="2" selected>2 Guests</option>
+                <option value="3">3 Guests</option>
+                <option value="4">4 Guests</option>
+                <option value="5+">5+ Guests</option>
+              </select>
+            </div>
           </div>
 
           <div class="form-group">
-            <label for="attendance">Will you attend?</label>
-            <select id="attendance" name="attendance" required>
-              <option value="attending">Joyfully Accepts</option>
-              <option value="declining">Regretfully Declines</option>
-            </select>
-          </div>
-
-          <div class="form-group">
-            <label for="guestCount">Number of Guests</label>
-            <select id="guestCount" name="guestCount">
-              <option value="1">1 Guest</option>
-              <option value="2" selected>2 Guests</option>
-              <option value="3">3 Guests</option>
-              <option value="4">4 Guests</option>
-              <option value="5+">5+ Guests</option>
-            </select>
-          </div>
-
-          <div class="form-group">
-            <label for="blessingNote">Wishes &amp; Blessings (Optional)</label>
-            <textarea id="blessingNote" name="blessingNote" rows="3" placeholder="Share a warm wish for the couple..."></textarea>
+            <label for="blessingNote">Ashirwad / Blessings (Optional)</label>
+            <textarea id="blessingNote" name="blessingNote" rows="3" placeholder="Share your blessings for the couple..."></textarea>
           </div>
 
           <button type="submit" class="pill-btn rsvp-submit-btn">SEND RSVP</button>
@@ -350,15 +298,17 @@
 
         <div class="rsvp-confirmation" id="rsvpConfirmation" hidden>
           <div class="rsvp-check" aria-hidden="true">✓</div>
-          <h3 class="rsvp-confirm-title">Thank You!</h3>
+          <h3 class="rsvp-confirm-title">Dhanyavaad!</h3>
           <p class="rsvp-confirm-text" id="rsvpConfirmText"></p>
           <button type="button" class="rsvp-edit-btn" id="rsvpEditBtn">Update Response</button>
         </div>
       </section>
 
+      <!-- DARSHANABHILASHI FOOTER -->
       <footer class="invitation-footer">
-        <p class="footer-monogram" id="footerMonogram">A &amp; M</p>
-        <p class="footer-note">With Love &amp; Gratitude</p>
+        <p class="footer-darshan" id="darshanabhilashi"></p>
+        <p class="footer-monogram" id="footerMonogram">A &amp; A</p>
+        <p class="footer-note">॥ शुभम् भवतु ॥</p>
       </footer>
     </main>
 

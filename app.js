@@ -20,16 +20,23 @@
     };
 
     setText("waxMonogram", cfg.monogram);
+    setText("invocationText", cfg.invocationText);
     setText("heroKicker", cfg.heroKicker);
     setText("groomName", cfg.groomName);
+    setText("groomFullInfo", cfg.groomFullInfo);
     setText("brideName", cfg.brideName);
+    setText("brideFullInfo", cfg.brideFullInfo);
     setText("heroSubtitle", cfg.heroSubtitle);
     setText("heroDateTeaser", cfg.heroDateTeaser);
 
-    // Step 2 fields
+    // Story & Baal Manuhar
     setText("familiesLine", cfg.familiesLine);
     setText("welcomeTitle", cfg.welcomeTitle);
     setText("welcomeMessage", cfg.welcomeMessage);
+    setText("baalManuharTitle", cfg.baalManuharTitle);
+    setText("baalManuharText", cfg.baalManuharText);
+
+    // Scratch & Date
     setText("scratchTitle", cfg.scratchTitle);
     setText("scratchHint", cfg.scratchHint);
     setText("unionBadgeLabel", cfg.unionBadgeLabel);
@@ -37,7 +44,7 @@
     setText("weddingDayTime", cfg.weddingDayTime);
     setText("weddingCity", cfg.weddingCity);
 
-    // Step 3 fields
+    // Venue & Footer
     if (cfg.venue) {
       setText("venueName", cfg.venue.name);
       setText("venueAddress", cfg.venue.address);
@@ -45,10 +52,10 @@
       if (mapBtn && cfg.venue.mapUrl) mapBtn.href = cfg.venue.mapUrl;
     }
 
-    // Step 4 fields
+    setText("darshanabhilashi", cfg.darshanabhilashi);
     setText("footerMonogram", cfg.monogram);
 
-    document.title = `${cfg.groomName} & ${cfg.brideName} — Wedding Invitation`;
+    document.title = `शुभ विवाह — ${cfg.groomName} & ${cfg.brideName}`;
   }
 
   // ----------------------------------------------------------
@@ -284,12 +291,12 @@
       traceHeartPath(ctx, w, h);
       ctx.clip();
 
-      // Sage-green metallic gradient
+      // Royal Antique Gold metallic gradient
       const grad = ctx.createLinearGradient(0, 0, w, h);
-      grad.addColorStop(0, "#A4B399");
-      grad.addColorStop(0.35, "#7F9073");
-      grad.addColorStop(0.7, "#647558");
-      grad.addColorStop(1, "#8D9E81");
+      grad.addColorStop(0, "#F5DF97");
+      grad.addColorStop(0.35, "#D9B04A");
+      grad.addColorStop(0.7, "#A87B1F");
+      grad.addColorStop(1, "#E4C165");
       ctx.fillStyle = grad;
       ctx.fillRect(0, 0, w, h);
 
