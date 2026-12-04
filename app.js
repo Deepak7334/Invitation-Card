@@ -49,7 +49,13 @@
       setText("venueName", cfg.venue.name);
       setText("venueAddress", cfg.venue.address);
       const mapBtn = document.getElementById("venueMapBtn");
+      const openBadge = document.getElementById("venueOpenBadge");
+      const mapFrame = document.getElementById("venueMapFrame");
       if (mapBtn && cfg.venue.mapUrl) mapBtn.href = cfg.venue.mapUrl;
+      if (openBadge && cfg.venue.mapUrl) openBadge.href = cfg.venue.mapUrl;
+      if (mapFrame && cfg.venue.embedQuery) {
+        mapFrame.src = `https://maps.google.com/maps?q=${encodeURIComponent(cfg.venue.embedQuery)}&t=&z=15&ie=UTF8&iwloc=&output=embed`;
+      }
     }
 
     setText("darshanabhilashi", cfg.darshanabhilashi);

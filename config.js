@@ -92,6 +92,7 @@ const INVITATION_CONFIG = {
     name: "Hotel Maurya & Royal Lawns",
     address: "South Gandhi Maidan, Fraser Road, Patna, Bihar 800001",
     mapUrl: "https://maps.google.com/?q=Hotel+Maurya+Patna+Bihar",
+    embedQuery: "Hotel Maurya, Fraser Road, Patna, Bihar",
   },
 
   // Darshanabhilashi Footer

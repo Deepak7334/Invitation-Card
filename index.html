@@ -254,25 +254,52 @@
 
       <!-- VENUE & DIRECTIONS (विवाह स्थल) -->
       <section class="venue-section" id="venueSection">
-        <p class="section-kicker">विवाह स्थल • LOCATION</p>
+        <p class="section-kicker">विवाह स्थल • WEDDING VENUE</p>
         <h2 class="section-script-title">The Venue</h2>
-        <div class="venue-card">
+
+        <div class="venue-header-info">
           <h3 class="venue-name" id="venueName">Hotel Maurya &amp; Royal Lawns</h3>
           <p class="venue-address" id="venueAddress">South Gandhi Maidan, Fraser Road, Patna, Bihar 800001</p>
+        </div>
+
+        <div class="venue-map-container">
           <a
             href="https://maps.google.com/?q=Hotel+Maurya+Patna+Bihar"
             target="_blank"
             rel="noopener noreferrer"
-            class="pill-btn"
-            id="venueMapBtn"
+            class="map-open-badge"
+            id="venueOpenBadge"
           >
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
-              <circle cx="12" cy="10" r="3" />
+            <span>Open in Maps</span>
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+              <polyline points="15 3 21 3 21 9" />
+              <line x1="10" y1="14" x2="21" y2="3" />
             </svg>
-            <span>VIEW ON MAP</span>
           </a>
+
+          <iframe
+            id="venueMapFrame"
+            class="venue-map-frame"
+            title="Wedding Venue Location on Google Maps"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            src="https://maps.google.com/maps?q=Hotel+Maurya+Patna+Bihar&t=&z=15&ie=UTF8&iwloc=&output=embed"
+          ></iframe>
         </div>
+
+        <a
+          href="https://maps.google.com/?q=Hotel+Maurya+Patna+Bihar"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="directions-link"
+          id="venueMapBtn"
+        >
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <polygon points="3 11 22 2 13 21 11 13 3 11" />
+          </svg>
+          <span>Get directions</span>
+        </a>
       </section>
 
       <!-- RSVP -->
