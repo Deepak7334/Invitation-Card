@@ -63,6 +63,37 @@
     setText("galleryYear", cfg.galleryYear);
     setText("galleryTitle", cfg.galleryTitle);
 
+    // Side Portraits on First Page
+    const makePortraitSvg = (roleLabel, name, bgStart, bgEnd) => {
+      const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 320">
+          <defs>
+            <linearGradient id="pbg" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="${bgStart}"/>
+              <stop offset="100%" stop-color="${bgEnd}"/>
+            </linearGradient>
+          </defs>
+          <rect width="240" height="320" fill="url(#pbg)"/>
+          <circle cx="120" cy="128" r="76" fill="none" stroke="#F3D98B" stroke-width="1.4" stroke-dasharray="4 4" opacity="0.55"/>
+          <circle cx="120" cy="108" r="30" fill="#F3D98B" opacity="0.9"/>
+          <path d="M68,224 C68,162 172,162 172,224 Z" fill="#F3D98B" opacity="0.86"/>
+          <text x="120" y="264" text-anchor="middle" fill="#FFF9EE" font-family="Georgia, serif" font-size="14" letter-spacing="2">${roleLabel}</text>
+          <text x="120" y="288" text-anchor="middle" fill="#F3D98B" font-family="Georgia, serif" font-size="20" font-style="italic">${name}</text>
+        </svg>`;
+      return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg)}`;
+    };
+
+    const groomImg = document.getElementById("groomPortraitImg");
+    const brideImg = document.getElementById("bridePortraitImg");
+    if (groomImg) {
+      groomImg.src = cfg.groomPhotoUrl || makePortraitSvg("GROOM", cfg.groomName, "#8E1426", "#450610");
+    }
+    if (brideImg) {
+      brideImg.src = cfg.bridePhotoUrl || makePortraitSvg("BRIDE", cfg.brideName, "#9E1B32", "#520916");
+    }
+    setText("groomPortraitCaption", `आयुष्मान् • ${cfg.groomName}`);
+    setText("bridePortraitCaption", `आयुष्मती • ${cfg.brideName}`);
+
     document.title = `शुभ विवाह — ${cfg.groomName} & ${cfg.brideName}`;
   }
 

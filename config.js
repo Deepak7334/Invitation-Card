@@ -12,8 +12,10 @@ const INVITATION_CONFIG = {
   // Couple & Family Lineage (Bihar / UP Style)
   groomName: "Aarav",
   groomFullInfo: "सुपुत्र: श्रीमती मीरा देवी एवं श्री महेन्द्र सिंह\n(पटना, बिहार)",
+  groomPhotoUrl: "", // e.g. "photos/groom.jpg" (leave "" for royal illustrated portrait)
   brideName: "Ananya",
   brideFullInfo: "सुपुत्री: श्रीमती सुनीता देवी एवं श्री राजेश्वर प्रसाद\n(वाराणसी, उत्तर प्रदेश)",
+  bridePhotoUrl: "", // e.g. "photos/bride.jpg" (leave "" for royal illustrated portrait)
 
   // Hero Text
   heroKicker: "सस्नेह निमंत्रण • SHUBH VIVAH",

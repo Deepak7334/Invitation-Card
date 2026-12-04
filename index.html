@@ -101,55 +101,100 @@
           </svg>
         </div>
 
-        <div class="jharokha-frame">
-          <div class="hero-inner">
-            <!-- Ganesh Ji & Swastik Auspicious Crest -->
-            <div class="ganesh-crest" aria-hidden="true">
-              <svg viewBox="0 0 80 80" width="64" height="64">
-                <circle cx="40" cy="40" r="36" fill="rgba(212, 175, 55, 0.12)" stroke="#D4AF37" stroke-width="1.4" />
-                <circle cx="40" cy="40" r="30" fill="none" stroke="#D4AF37" stroke-width="0.8" stroke-dasharray="3 3" />
-                <!-- Stylized Sacred Om / Kalash Motif -->
-                <path d="M28,50 C28,39 34,34 40,34 C46,34 52,39 52,50 Z" fill="#D4AF37" opacity="0.88" />
-                <circle cx="40" cy="26" r="7" fill="#9A1B2E" stroke="#D4AF37" stroke-width="1.4" />
-                <path d="M24,33 Q40,24 56,33" fill="none" stroke="#2D6A4F" stroke-width="2.5" stroke-linecap="round" />
-                <path d="M32,54 L48,54" stroke="#9A1B2E" stroke-width="2" stroke-linecap="round" />
-              </svg>
+        <!-- Draped Royal Maroon-Gold Silk Curtains -->
+        <div class="hero-curtains" aria-hidden="true">
+          <svg class="hero-curtain hero-curtain--left" viewBox="0 0 260 280" preserveAspectRatio="none">
+            <defs>
+              <linearGradient id="royalDrapeL" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#7A1222" />
+                <stop offset="55%" stop-color="#9A1B2E" />
+                <stop offset="100%" stop-color="#4A0712" />
+              </linearGradient>
+            </defs>
+            <path d="M0,0 L260,0 C190,65 115,130 55,215 C28,252 12,270 0,280 Z" fill="url(#royalDrapeL)" opacity="0.92" />
+            <path d="M0,0 L195,0 C135,65 78,130 34,205 C16,236 6,252 0,262 Z" fill="#D4AF37" opacity="0.16" />
+          </svg>
+          <svg class="hero-curtain hero-curtain--right" viewBox="0 0 260 280" preserveAspectRatio="none">
+            <defs>
+              <linearGradient id="royalDrapeR" x1="100%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#7A1222" />
+                <stop offset="55%" stop-color="#9A1B2E" />
+                <stop offset="100%" stop-color="#4A0712" />
+              </linearGradient>
+            </defs>
+            <path d="M260,0 L0,0 C70,65 145,130 205,215 C232,252 248,270 260,280 Z" fill="url(#royalDrapeR)" opacity="0.92" />
+            <path d="M260,0 L65,0 C125,65 182,130 226,205 C244,236 254,252 260,262 Z" fill="#D4AF37" opacity="0.16" />
+          </svg>
+        </div>
+
+        <!-- 3-Column Hero Stage: Left Image + Center Jharokha + Right Image -->
+        <div class="hero-stage">
+          <!-- Left Side Photo Frame (Groom) -->
+          <figure class="side-portrait side-portrait--left">
+            <div class="portrait-arch">
+              <img id="groomPortraitImg" src="" alt="Groom Portrait" />
             </div>
+            <figcaption class="portrait-caption" id="groomPortraitCaption">आयुष्मान् • Aarav</figcaption>
+          </figure>
 
-            <p class="invocation-hindi" id="invocationText">॥ श्री गणेशाय नमः ॥</p>
-            <p class="hero-kicker" id="heroKicker">सस्नेह निमंत्रण • SHUBH VIVAH</p>
-
-            <!-- Couple Names + Family Lineage -->
-            <div class="couple-showcase">
-              <div class="partner-block">
-                <span class="partner-tag">आयुष्मान् • GROOM</span>
-                <h1 class="couple-name" id="groomName">Aarav</h1>
-                <p class="partner-parents" id="groomFullInfo">सुपुत्र: श्रीमती मीरा देवी एवं श्री महेन्द्र सिंह</p>
+          <!-- Center Royal Jharokha Card -->
+          <div class="jharokha-frame">
+            <div class="hero-inner">
+              <!-- Ganesh Ji & Swastik Auspicious Crest -->
+              <div class="ganesh-crest" aria-hidden="true">
+                <svg viewBox="0 0 80 80" width="66" height="66">
+                  <circle cx="40" cy="40" r="36" fill="rgba(212, 175, 55, 0.14)" stroke="#D4AF37" stroke-width="1.5" />
+                  <circle cx="40" cy="40" r="30" fill="none" stroke="#D4AF37" stroke-width="0.9" stroke-dasharray="3 3" />
+                  <path d="M28,50 C28,39 34,34 40,34 C46,34 52,39 52,50 Z" fill="#D4AF37" opacity="0.9" />
+                  <circle cx="40" cy="26" r="7" fill="#9A1B2E" stroke="#D4AF37" stroke-width="1.4" />
+                  <path d="M24,33 Q40,24 56,33" fill="none" stroke="#2D6A4F" stroke-width="2.5" stroke-linecap="round" />
+                  <path d="M32,54 L48,54" stroke="#9A1B2E" stroke-width="2" stroke-linecap="round" />
+                </svg>
               </div>
 
-              <div class="vivah-badge" aria-hidden="true">
-                <span>संग</span>
+              <p class="invocation-hindi" id="invocationText">॥ श्री गणेशाय नमः ॥</p>
+              <p class="hero-kicker" id="heroKicker">सस्नेह निमंत्रण • SHUBH VIVAH</p>
+
+              <!-- Couple Names + Family Lineage -->
+              <div class="couple-showcase">
+                <div class="partner-block">
+                  <span class="partner-tag">आयुष्मान् • GROOM</span>
+                  <h1 class="couple-name" id="groomName">Aarav</h1>
+                  <p class="partner-parents" id="groomFullInfo">सुपुत्र: श्रीमती मीरा देवी एवं श्री महेन्द्र सिंह</p>
+                </div>
+
+                <div class="vivah-badge" aria-hidden="true">
+                  <span>संग</span>
+                </div>
+
+                <div class="partner-block">
+                  <span class="partner-tag">आयुष्मती • BRIDE</span>
+                  <h1 class="couple-name" id="brideName">Ananya</h1>
+                  <p class="partner-parents" id="brideFullInfo">सुपुत्री: श्रीमती सुनीता देवी एवं श्री राजेश्वर प्रसाद</p>
+                </div>
               </div>
 
-              <div class="partner-block">
-                <span class="partner-tag">आयुष्मती • BRIDE</span>
-                <h1 class="couple-name" id="brideName">Ananya</h1>
-                <p class="partner-parents" id="brideFullInfo">सुपुत्री: श्रीमती सुनीता देवी एवं श्री राजेश्वर प्रसाद</p>
-              </div>
+              <p class="hero-subtitle" id="heroSubtitle">
+                With the heavenly blessings of Maa Vindhyavasini &amp; elders, we cordially invite you to grace the auspicious wedding ceremony
+              </p>
+              <p class="hero-date-teaser" id="heroDateTeaser">14 DECEMBER 2026 • PATNA, BIHAR</p>
+
+              <a href="#nextSection" class="pill-btn" id="seeDetailsBtn">
+                <span>SEE INVITATION</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M6 9l6 6 6-6" />
+                </svg>
+              </a>
             </div>
-
-            <p class="hero-subtitle" id="heroSubtitle">
-              With the heavenly blessings of Maa Vindhyavasini &amp; elders, we cordially invite you to grace the auspicious wedding ceremony
-            </p>
-            <p class="hero-date-teaser" id="heroDateTeaser">14 DECEMBER 2026 • PATNA, BIHAR</p>
-
-            <a href="#nextSection" class="pill-btn" id="seeDetailsBtn">
-              <span>SEE INVITATION</span>
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                <path d="M6 9l6 6 6-6" />
-              </svg>
-            </a>
           </div>
+
+          <!-- Right Side Photo Frame (Bride) -->
+          <figure class="side-portrait side-portrait--right">
+            <div class="portrait-arch">
+              <img id="bridePortraitImg" src="" alt="Bride Portrait" />
+            </div>
+            <figcaption class="portrait-caption" id="bridePortraitCaption">आयुष्मती • Ananya</figcaption>
+          </figure>
         </div>
       </section>
 
