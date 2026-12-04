@@ -54,6 +54,8 @@
 
     setText("darshanabhilashi", cfg.darshanabhilashi);
     setText("footerMonogram", cfg.monogram);
+    setText("galleryYear", cfg.galleryYear);
+    setText("galleryTitle", cfg.galleryTitle);
 
     document.title = `शुभ विवाह — ${cfg.groomName} & ${cfg.brideName}`;
   }
@@ -504,7 +506,138 @@
   }
 
   // ----------------------------------------------------------
-  // 9. RSVP Form Handling (LocalStorage Persistence)
+  // 9. 3D Coverflow Photo Gallery (Auto-moves Left to Right)
+  // ----------------------------------------------------------
+  function createFallbackPhotoSvg(item, index) {
+    const palettes = {
+      crimson: ["#8E1426", "#4A0712", "#F3D98B"],
+      marigold: ["#D97706", "#78350F", "#FDE68A"],
+      emerald: ["#1B5E3A", "#0D3320", "#F3D98B"],
+      royal: ["#6B1D4A", "#380B26", "#F7DF9C"],
+      gold: ["#B47B1B", "#5C3A06", "#FFF3C4"],
+      maroon: ["#7A1222", "#3D050E", "#F3D98B"],
+    };
+    const [c1, c2, accent] = palettes[item.theme] || palettes.crimson;
+    const svg = `
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 420">
+        <defs>
+          <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="${c1}"/>
+            <stop offset="100%" stop-color="${c2}"/>
+          </linearGradient>
+        </defs>
+        <rect width="300" height="420" fill="url(#bg)"/>
+        <circle cx="150" cy="175" r="105" fill="none" stroke="${accent}" stroke-width="1.5" stroke-dasharray="5 5" opacity="0.55"/>
+        <circle cx="150" cy="175" r="78" fill="none" stroke="${accent}" stroke-width="1" opacity="0.4"/>
+        <!-- Stylized Couple Silhouette -->
+        <circle cx="122" cy="145" r="22" fill="${accent}" opacity="0.9"/>
+        <path d="M92,250 C92,195 152,195 152,250 Z" fill="${accent}" opacity="0.88"/>
+        <circle cx="178" cy="152" r="20" fill="#FFF9EE" opacity="0.92"/>
+        <path d="M148,250 C148,200 208,200 208,250 Z" fill="#FFF9EE" opacity="0.9"/>
+        <text x="150" y="315" text-anchor="middle" fill="${accent}" font-family="Georgia, serif" font-size="18" letter-spacing="3">0${index + 1}</text>
+      </svg>`;
+    return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg)}`;
+  }
+
+  function initGallery() {
+    const stage = document.getElementById("coverflowStage");
+    const prevBtn = document.getElementById("galleryPrev");
+    const nextBtn = document.getElementById("galleryNext");
+    const counterEl = document.getElementById("galleryCounter");
+    if (!stage || typeof INVITATION_CONFIG === "undefined") return;
+
+    const photos = INVITATION_CONFIG.galleryPhotos || [];
+    const total = photos.length;
+    if (total === 0) return;
+
+    let activeIndex = 0;
+    let autoTimer = null;
+
+    const cards = photos.map((item, idx) => {
+      const card = document.createElement("div");
+      card.className = "coverflow-card";
+
+      const img = document.createElement("img");
+      img.src = item.src || createFallbackPhotoSvg(item, idx);
+      img.alt = item.caption || `Wedding photo ${idx + 1}`;
+      img.loading = "lazy";
+
+      const cap = document.createElement("div");
+      cap.className = "coverflow-caption";
+      cap.textContent = item.caption || "";
+
+      card.append(img, cap);
+      card.addEventListener("click", () => {
+        activeIndex = idx;
+        updateLayout();
+      });
+      stage.appendChild(card);
+      return card;
+    });
+
+    function updateLayout() {
+      const isDesktop = window.innerWidth >= 768;
+      const stepX = isDesktop ? 135 : 90;
+
+      cards.forEach((card, i) => {
+        let offset = i - activeIndex;
+        if (offset > total / 2) offset -= total;
+        if (offset < -total / 2) offset += total;
+
+        const abs = Math.abs(offset);
+        const tx = offset * stepX;
+        const tz = -abs * 110;
+        const rotY = offset === 0 ? 0 : offset < 0 ? 24 : -24;
+        const scale = Math.max(0.62, 1 - abs * 0.14);
+        const opacity = abs > 2 ? 0 : Math.max(0.35, 1 - abs * 0.25);
+
+        card.style.transform = `translateX(${tx}px) translateZ(${tz}px) rotateY(${rotY}deg) scale(${scale})`;
+        card.style.zIndex = String(20 - abs);
+        card.style.opacity = String(opacity);
+        card.style.pointerEvents = abs > 2 ? "none" : "auto";
+      });
+
+      if (counterEl) {
+        counterEl.textContent = `${activeIndex + 1} / ${total}`;
+      }
+    }
+
+    // Decrementing activeIndex makes cards glide visually from LEFT to RIGHT
+    function moveLeftToRight() {
+      activeIndex = (activeIndex - 1 + total) % total;
+      updateLayout();
+    }
+
+    function moveRightToLeft() {
+      activeIndex = (activeIndex + 1) % total;
+      updateLayout();
+    }
+
+    function startAuto() {
+      stopAuto();
+      autoTimer = window.setInterval(moveLeftToRight, 2800);
+    }
+
+    function stopAuto() {
+      if (autoTimer) {
+        clearInterval(autoTimer);
+        autoTimer = null;
+      }
+    }
+
+    if (prevBtn) prevBtn.addEventListener("click", moveLeftToRight);
+    if (nextBtn) nextBtn.addEventListener("click", moveRightToLeft);
+
+    stage.addEventListener("mouseenter", stopAuto);
+    stage.addEventListener("mouseleave", startAuto);
+    window.addEventListener("resize", updateLayout);
+
+    updateLayout();
+    startAuto();
+  }
+
+  // ----------------------------------------------------------
+  // 10. RSVP Form Handling (LocalStorage Persistence)
   // ----------------------------------------------------------
   function initRsvp() {
     const form = document.getElementById("rsvpForm");
@@ -565,5 +698,6 @@
   initSaveTheDate();
   initCountdown();
   renderEvents();
+  initGallery();
   initRsvp();
 })();

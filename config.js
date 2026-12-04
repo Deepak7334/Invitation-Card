@@ -96,4 +96,16 @@ const INVITATION_CONFIG = {
 
   // Darshanabhilashi Footer
   darshanabhilashi: "दर्शनाभिलाषी: समस्त सिंह एवं प्रसाद परिवार, सगे-संबंधी एवं मित्रगण",
+
+  // 3D Photo Gallery (Replace src with your own photo paths like "photos/1.jpg")
+  galleryYear: "2026",
+  galleryTitle: "Photo Gallery",
+  galleryPhotos: [
+    { caption: "Engagement • सगाई", theme: "crimson", src: "" },
+    { caption: "Haldi • हल्दी की रस्म", theme: "marigold", src: "" },
+    { caption: "Mehndi • मेहंदी", theme: "emerald", src: "" },
+    { caption: "Sangeet • संगीत संध्या", theme: "royal", src: "" },
+    { caption: "Jaimala • जयमाला", theme: "gold", src: "" },
+    { caption: "Shubh Vivah • शुभ विवाह", theme: "maroon", src: "" },
+  ],
 };
