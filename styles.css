@@ -1,0 +1,895 @@
+:root {
+  --bg-ivory: #faf6f0;
+  --bg-cream: #f3ebe0;
+  --bg-backdrop: #e6ddd0;
+  --gold-primary: #c6a467;
+  --gold-deep: #9c7838;
+  --gold-light: #e7d4ae;
+  --olive-dark: #2f3a2f;
+  --olive-muted: #5a6554;
+  --sage: #7c8b74;
+  --text-brown: #4d4236;
+  --text-soft: #756859;
+
+  --font-script: "Great Vibes", cursive;
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Montserrat", sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100dvh;
+  background: radial-gradient(circle at top, #efe7dc 0%, #dcd1c1 100%);
+  color: var(--text-brown);
+  font-family: var(--font-sans);
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  overflow-x: hidden;
+}
+
+/* Mobile-first phone frame on desktop, full width on mobile */
+.invitation-shell {
+  position: relative;
+  width: 100%;
+  max-width: 430px;
+  min-height: 100dvh;
+  background-color: var(--bg-ivory);
+  background-image:
+    radial-gradient(rgba(198, 164, 103, 0.08) 1px, transparent 0),
+    radial-gradient(rgba(140, 115, 85, 0.05) 1px, transparent 0);
+  background-size: 26px 26px;
+  background-position: 0 0, 13px 13px;
+  box-shadow: 0 24px 60px rgba(45, 34, 20, 0.22);
+  overflow: hidden;
+}
+
+.invitation-shell.is-locked {
+  height: 100dvh;
+  overflow: hidden;
+}
+
+/* Sparkle Particle Canvas */
+.sparkle-canvas {
+  position: fixed;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 430px;
+  height: 100dvh;
+  pointer-events: none;
+  z-index: 15;
+}
+
+/* =========================================================
+   STEP 1A: WAX-SEAL ENVELOPE OVERLAY
+   ========================================================= */
+.envelope-overlay {
+  position: fixed;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 430px;
+  height: 100dvh;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  user-select: none;
+}
+
+.envelope-overlay.is-opened {
+  pointer-events: none;
+}
+
+.envelope-door {
+  position: absolute;
+  top: 0;
+  width: 50.5%;
+  height: 100%;
+  background: linear-gradient(135deg, #f8f2e8 0%, #efe5d5 50%, #e7dac6 100%);
+  transition: transform 1.35s cubic-bezier(0.77, 0, 0.175, 1), opacity 0.4s ease 1.1s;
+  will-change: transform;
+}
+
+.envelope-door--left {
+  left: 0;
+  box-shadow: inset -12px 0 24px rgba(110, 88, 56, 0.08);
+}
+
+.envelope-door--right {
+  right: 0;
+  box-shadow: inset 12px 0 24px rgba(110, 88, 56, 0.08);
+}
+
+.door-trim {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: linear-gradient(
+    to bottom,
+    transparent 5%,
+    rgba(198, 164, 103, 0.55) 25%,
+    rgba(198, 164, 103, 0.75) 50%,
+    rgba(198, 164, 103, 0.55) 75%,
+    transparent 95%
+  );
+}
+
+.envelope-door--left .door-trim {
+  right: 0;
+}
+
+.envelope-door--right .door-trim {
+  left: 0;
+}
+
+.envelope-overlay.is-opened .envelope-door--left {
+  transform: translateX(-104%);
+}
+
+.envelope-overlay.is-opened .envelope-door--right {
+  transform: translateX(104%);
+}
+
+.envelope-overlay.is-opened {
+  opacity: 0;
+  transition: opacity 0.3s ease 1.25s;
+}
+
+/* Wax Seal */
+.wax-seal-wrapper {
+  position: relative;
+  z-index: 2;
+  width: 124px;
+  height: 124px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.35s ease;
+}
+
+.wax-seal-wrapper:hover {
+  transform: scale(1.05);
+}
+
+.envelope-overlay.is-opened .wax-seal-wrapper {
+  transform: scale(0.75);
+  opacity: 0;
+}
+
+.wax-seal-glow {
+  position: absolute;
+  inset: 8px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(212, 175, 106, 0.35), transparent 70%);
+  animation: sealPulse 2.4s ease-in-out infinite;
+}
+
+.wax-seal-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.wax-monogram {
+  position: absolute;
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: #fff3d6;
+  text-shadow: 0 1px 2px rgba(80, 52, 14, 0.7);
+  pointer-events: none;
+}
+
+.tap-hint {
+  position: absolute;
+  bottom: -34px;
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--gold-deep);
+  white-space: nowrap;
+  animation: hintFade 2s ease-in-out infinite;
+}
+
+@keyframes sealPulse {
+  0%, 100% {
+    transform: scale(0.95);
+    opacity: 0.5;
+  }
+  50% {
+    transform: scale(1.18);
+    opacity: 0.9;
+  }
+}
+
+@keyframes hintFade {
+  0%, 100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+/* =========================================================
+   STEP 1B: HERO SECTION & DRAPED CURTAINS
+   ========================================================= */
+.invitation-content {
+  position: relative;
+  z-index: 5;
+}
+
+.hero-section {
+  position: relative;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 110px 28px 120px;
+  text-align: center;
+  overflow: hidden;
+  border-bottom: 1px solid rgba(198, 164, 103, 0.22);
+}
+
+.curtains-top {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 210px;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.curtain-svg {
+  position: absolute;
+  top: 0;
+  width: 58%;
+  height: 200px;
+  transition: transform 1.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.curtain-svg--left {
+  left: 0;
+  transform-origin: top left;
+}
+
+.curtain-svg--right {
+  right: 0;
+  transform-origin: top right;
+}
+
+.hero-inner {
+  position: relative;
+  z-index: 4;
+  max-width: 340px;
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.9s ease 0.55s, transform 0.9s ease 0.55s;
+}
+
+.invitation-shell.is-revealed .hero-inner {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.crest-ornament {
+  margin-bottom: 14px;
+}
+
+.hero-kicker {
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  color: var(--gold-deep);
+  text-transform: uppercase;
+  margin-bottom: 18px;
+}
+
+.couple-names {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1.02;
+  margin-bottom: 20px;
+}
+
+.couple-name {
+  font-family: var(--font-script);
+  font-size: 4.1rem;
+  font-weight: 400;
+  color: var(--text-brown);
+  background: linear-gradient(135deg, #6e5229 0%, #b58d48 50%, #5c4423 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.couple-amp {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.75rem;
+  color: var(--gold-primary);
+  margin: 2px 0;
+}
+
+.hero-subtitle {
+  font-family: var(--font-serif);
+  font-size: 1.12rem;
+  line-height: 1.55;
+  color: var(--text-soft);
+  margin-bottom: 18px;
+}
+
+.hero-date-teaser {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  color: var(--olive-dark);
+  margin-bottom: 28px;
+}
+
+.pill-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 24px;
+  border-radius: 999px;
+  background-color: var(--olive-dark);
+  color: #faf6f0;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-decoration: none;
+  box-shadow: 0 8px 20px rgba(47, 58, 47, 0.22);
+  transition: transform 0.25s ease, background-color 0.25s ease;
+}
+
+.pill-btn:hover {
+  transform: translateY(-2px);
+  background-color: #3c4a3c;
+}
+
+/* Botanical Floral Corners */
+.floral-corner {
+  position: absolute;
+  bottom: -6px;
+  width: 155px;
+  height: 155px;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.floral-corner--left {
+  left: -10px;
+}
+
+.floral-corner--right {
+  right: -10px;
+}
+
+.floral-corner svg {
+  width: 100%;
+  height: 100%;
+}
+
+/* =========================================================
+   STEP 2: STORY & SCRATCH-TO-REVEAL HEART
+   ========================================================= */
+.story-section {
+  padding: 64px 30px 56px;
+  text-align: center;
+  background: linear-gradient(180deg, var(--bg-ivory) 0%, #f7f1e7 100%);
+  border-bottom: 1px solid rgba(198, 164, 103, 0.18);
+}
+
+.section-ornament {
+  margin-bottom: 18px;
+}
+
+.section-kicker {
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--gold-deep);
+  margin-bottom: 10px;
+}
+
+.section-script-title {
+  font-family: var(--font-script);
+  font-size: 2.85rem;
+  font-weight: 400;
+  color: var(--text-brown);
+  line-height: 1.15;
+  margin-bottom: 14px;
+}
+
+.story-message {
+  font-family: var(--font-serif);
+  font-size: 1.12rem;
+  line-height: 1.75;
+  color: var(--text-soft);
+  max-width: 330px;
+  margin: 0 auto;
+}
+
+/* Scratch Section */
+.scratch-section {
+  padding: 62px 24px 66px;
+  text-align: center;
+  background: var(--bg-ivory);
+  border-bottom: 1px solid rgba(198, 164, 103, 0.18);
+}
+
+.scratch-hint {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1rem;
+  color: var(--text-soft);
+  margin-bottom: 26px;
+}
+
+.scratch-stage {
+  position: relative;
+  width: 240px;
+  height: 220px;
+  margin: 0 auto 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.union-badge {
+  width: 174px;
+  height: 174px;
+  margin-top: -12px;
+  border-radius: 50%;
+  border: 1.5px dashed rgba(168, 132, 70, 0.65);
+  padding: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle, #fffdf9 0%, #f6efe3 100%);
+  box-shadow: 0 10px 28px rgba(77, 66, 54, 0.08);
+}
+
+.union-badge-inner {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  border: 1px solid rgba(198, 164, 103, 0.35);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 16px 14px;
+}
+
+.union-kicker {
+  font-size: 0.56rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  color: var(--gold-deep);
+  text-transform: uppercase;
+}
+
+.union-divider {
+  width: 36px;
+  height: 1px;
+  background: var(--gold-primary);
+  margin: 8px 0;
+  opacity: 0.7;
+}
+
+.union-date {
+  font-family: var(--font-serif);
+  font-size: 1.3rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  color: var(--olive-dark);
+  margin-bottom: 4px;
+}
+
+.union-time {
+  font-size: 0.62rem;
+  font-weight: 500;
+  color: var(--text-soft);
+  margin-bottom: 2px;
+}
+
+.union-city {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 0.78rem;
+  color: var(--gold-deep);
+  line-height: 1.2;
+}
+
+.scratch-canvas {
+  position: absolute;
+  inset: 0;
+  width: 240px;
+  height: 220px;
+  cursor: grab;
+  touch-action: none;
+  z-index: 3;
+  transition: opacity 0.65s ease, transform 0.65s ease;
+}
+
+.scratch-canvas:active {
+  cursor: grabbing;
+}
+
+.scratch-canvas.is-cleared {
+  opacity: 0;
+  transform: scale(1.06);
+  pointer-events: none;
+}
+
+.save-date-btn {
+  margin: 0 auto;
+}
+
+/* =========================================================
+   STEP 3: COUNTDOWN, EVENTS & VENUE
+   ========================================================= */
+.countdown-section {
+  padding: 50px 24px;
+  text-align: center;
+  background: linear-gradient(180deg, #f6efe4 0%, var(--bg-ivory) 100%);
+  border-bottom: 1px solid rgba(198, 164, 103, 0.18);
+}
+
+.countdown-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  max-width: 340px;
+  margin: 18px auto 0;
+}
+
+.countdown-box {
+  background: #fffdf9;
+  border: 1px solid rgba(198, 164, 103, 0.42);
+  border-radius: 12px;
+  padding: 14px 6px;
+  box-shadow: 0 6px 16px rgba(77, 66, 54, 0.05);
+}
+
+.countdown-num {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: 1.75rem;
+  font-weight: 600;
+  color: var(--olive-dark);
+  line-height: 1.1;
+}
+
+.countdown-label {
+  display: block;
+  margin-top: 4px;
+  font-size: 0.58rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold-deep);
+}
+
+/* Events List */
+.events-section {
+  padding: 60px 24px;
+  text-align: center;
+  background: var(--bg-ivory);
+  border-bottom: 1px solid rgba(198, 164, 103, 0.18);
+}
+
+.events-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 22px;
+}
+
+.event-card {
+  background: #fffdf9;
+  border: 1px solid rgba(198, 164, 103, 0.38);
+  border-radius: 16px;
+  padding: 22px 20px;
+  text-align: center;
+  box-shadow: 0 8px 22px rgba(77, 66, 54, 0.05);
+}
+
+.event-name {
+  font-family: var(--font-serif);
+  font-size: 1.45rem;
+  font-weight: 600;
+  color: var(--text-brown);
+  margin-bottom: 6px;
+}
+
+.event-meta {
+  font-size: 0.74rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  color: var(--gold-deep);
+  margin-bottom: 4px;
+}
+
+.event-venue {
+  font-family: var(--font-serif);
+  font-size: 1rem;
+  color: var(--text-soft);
+  margin-bottom: 10px;
+}
+
+.event-attire {
+  display: inline-block;
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--olive-dark);
+  background: rgba(124, 139, 116, 0.14);
+  padding: 5px 12px;
+  border-radius: 999px;
+}
+
+/* Venue Card */
+.venue-section {
+  padding: 60px 24px;
+  text-align: center;
+  background: linear-gradient(180deg, var(--bg-ivory) 0%, #f5ede1 100%);
+  border-bottom: 1px solid rgba(198, 164, 103, 0.18);
+}
+
+.venue-card {
+  margin-top: 18px;
+  background: #fffdf9;
+  border: 1px solid rgba(198, 164, 103, 0.4);
+  border-radius: 18px;
+  padding: 28px 22px;
+  box-shadow: 0 10px 26px rgba(77, 66, 54, 0.06);
+}
+
+.venue-name {
+  font-family: var(--font-serif);
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: var(--olive-dark);
+  margin-bottom: 8px;
+}
+
+.venue-address {
+  font-family: var(--font-serif);
+  font-size: 1.02rem;
+  line-height: 1.55;
+  color: var(--text-soft);
+  margin-bottom: 22px;
+}
+
+/* =========================================================
+   STEP 4: RSVP & FOOTER
+   ========================================================= */
+.rsvp-section {
+  padding: 60px 24px 56px;
+  text-align: center;
+  background: var(--bg-ivory);
+  border-bottom: 1px solid rgba(198, 164, 103, 0.18);
+}
+
+.rsvp-subtitle {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 0.98rem;
+  color: var(--text-soft);
+  margin-bottom: 24px;
+}
+
+.rsvp-form {
+  background: #fffdf9;
+  border: 1px solid rgba(198, 164, 103, 0.4);
+  border-radius: 18px;
+  padding: 24px 20px;
+  text-align: left;
+  box-shadow: 0 10px 26px rgba(77, 66, 54, 0.06);
+}
+
+.form-group {
+  margin-bottom: 16px;
+}
+
+.form-group label {
+  display: block;
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold-deep);
+  margin-bottom: 6px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid rgba(198, 164, 103, 0.45);
+  border-radius: 10px;
+  background: var(--bg-ivory);
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  color: var(--text-brown);
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  border-color: var(--gold-deep);
+  box-shadow: 0 0 0 3px rgba(198, 164, 103, 0.15);
+}
+
+.rsvp-submit-btn {
+  width: 100%;
+  justify-content: center;
+  border: none;
+  cursor: pointer;
+  margin-top: 6px;
+}
+
+.rsvp-confirmation {
+  background: #fffdf9;
+  border: 1px solid rgba(198, 164, 103, 0.45);
+  border-radius: 18px;
+  padding: 30px 22px;
+  box-shadow: 0 10px 26px rgba(77, 66, 54, 0.06);
+}
+
+.rsvp-check {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--olive-dark);
+  color: #faf6f0;
+  font-size: 1.2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 14px;
+}
+
+.rsvp-confirm-title {
+  font-family: var(--font-script);
+  font-size: 2.3rem;
+  color: var(--text-brown);
+  margin-bottom: 8px;
+}
+
+.rsvp-confirm-text {
+  font-family: var(--font-serif);
+  font-size: 1.04rem;
+  line-height: 1.55;
+  color: var(--text-soft);
+  margin-bottom: 18px;
+}
+
+.rsvp-edit-btn {
+  background: transparent;
+  border: 1px solid var(--gold-primary);
+  color: var(--gold-deep);
+  padding: 8px 18px;
+  border-radius: 999px;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.invitation-footer {
+  padding: 36px 24px 48px;
+  text-align: center;
+  background: var(--bg-cream);
+}
+
+.footer-monogram {
+  font-family: var(--font-script);
+  font-size: 2.2rem;
+  color: var(--gold-deep);
+  margin-bottom: 4px;
+}
+
+.footer-note {
+  font-size: 0.65rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--text-soft);
+}
+
+/* Floating Music Button */
+.music-btn {
+  position: fixed;
+  bottom: 20px;
+  right: max(18px, calc(50% - 197px));
+  z-index: 30;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid rgba(198, 164, 103, 0.55);
+  background: rgba(250, 246, 240, 0.92);
+  backdrop-filter: blur(6px);
+  color: var(--olive-dark);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(45, 34, 20, 0.14);
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.music-btn:hover {
+  transform: scale(1.06);
+}
+
+.music-bars {
+  display: none;
+  align-items: flex-end;
+  gap: 2px;
+  height: 14px;
+}
+
+.music-bars span {
+  width: 2.5px;
+  background: var(--gold-deep);
+  border-radius: 2px;
+  animation: barBounce 0.9s ease-in-out infinite;
+}
+
+.music-bars span:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.music-bars span:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+.music-btn.is-playing .music-icon {
+  display: none;
+}
+
+.music-btn.is-playing .music-bars {
+  display: flex;
+}
+
+@keyframes barBounce {
+  0%, 100% {
+    height: 4px;
+  }
+  50% {
+    height: 14px;
+  }
+}
