@@ -70,96 +70,82 @@
     <!-- MAIN INVITATION CONTENT                               -->
     <!-- ===================================================== -->
     <main class="invitation-content" id="invitationContent">
-      <!-- HERO SECTION WITH MARIGOLD TORAN & JHAROKHA ARCH -->
+      <!-- HERO SECTION: CINEMATIC GOLD PARTICLE HEART & PHOTO REVEAL -->
       <section class="hero-section" id="heroSection">
-        <!-- Glowing Fairy-Light String Across Top -->
-        <div class="fairy-lights" aria-hidden="true">
-          <svg viewBox="0 0 1200 100" preserveAspectRatio="none">
-            <path d="M0,12 Q150,62 300,14 Q450,62 600,14 Q750,62 900,14 Q1050,62 1200,12" fill="none" stroke="rgba(243,217,139,0.45)" stroke-width="1.5" />
-            <g class="bulb-group">
-              <circle cx="75" cy="34" r="5" fill="#FFE599" />
-              <circle cx="150" cy="40" r="6.5" fill="#FFD166" />
-              <circle cx="225" cy="34" r="5" fill="#FFE599" />
-              <circle cx="375" cy="34" r="5" fill="#FFD166" />
-              <circle cx="450" cy="40" r="6.5" fill="#FFE599" />
-              <circle cx="525" cy="34" r="5" fill="#FFD166" />
-              <circle cx="675" cy="34" r="5" fill="#FFE599" />
-              <circle cx="750" cy="40" r="6.5" fill="#FFD166" />
-              <circle cx="825" cy="34" r="5" fill="#FFE599" />
-              <circle cx="975" cy="34" r="5" fill="#FFD166" />
-              <circle cx="1050" cy="40" r="6.5" fill="#FFE599" />
-              <circle cx="1125" cy="34" r="5" fill="#FFD166" />
-            </g>
-          </svg>
+        <!-- Golden Particle Heart & Optical Flare Canvas -->
+        <canvas id="heroFxCanvas" class="hero-fx-canvas" aria-hidden="true"></canvas>
+
+        <!-- Cinematic Intro Phase 1 & 2 Overlay (Auto-transitions into Couple/Groom/Bride Reveal) -->
+        <div class="hero-intro-overlay" id="heroIntroOverlay" aria-hidden="true">
+          <div class="intro-slide intro-slide--one is-active" id="introSlideOne">
+            <div class="gold-flourish"></div>
+            <h2 class="intro-gold-title">Wedding Invitation</h2>
+            <div class="gold-flourish gold-flourish--bottom"></div>
+          </div>
+          <div class="intro-slide intro-slide--two" id="introSlideTwo">
+            <h2 class="intro-gold-title" id="familyInviteTitle">Singh &amp; Prasad Family</h2>
+            <div class="gold-flare-line"></div>
+            <p class="intro-gold-sub" id="familyInviteSubtitle">Heartily Invites You</p>
+          </div>
         </div>
 
-        <!-- Ambient Glowing Light Orbs -->
-        <div class="ambient-orb ambient-orb--one" aria-hidden="true"></div>
-        <div class="ambient-orb ambient-orb--two" aria-hidden="true"></div>
-        <div class="ambient-orb ambient-orb--three" aria-hidden="true"></div>
-
-        <!-- 3-Column Hero Stage: Left Image + Center Glass Card + Right Image -->
-        <div class="hero-stage">
-          <!-- Left Side Photo Frame (Groom) -->
-          <figure class="side-portrait side-portrait--left">
-            <div class="portrait-arch">
-              <img id="groomPortraitImg" src="" alt="Groom Portrait" />
+        <!-- Main Cinematic Split Hero: Left Gold Typography + Right Vignetted Couple/Groom/Bride Photo -->
+        <div class="hero-cinematic-stage" id="heroCinematicStage">
+          <div class="hero-left-panel">
+            <div class="eng-badge" aria-hidden="true">
+              <span class="eng-dot"></span>
+              <code>forever.init({ city: "Rohtas, Bihar" })</code>
             </div>
-            <figcaption class="portrait-caption" id="groomPortraitCaption">आयुष्मान् • Aarav</figcaption>
-          </figure>
 
-          <!-- Center Luminous Glass Card -->
-          <div class="jharokha-frame">
-            <div class="hero-inner">
-              <!-- Software Engineer Subtle Status Pill -->
-              <div class="eng-badge" aria-hidden="true">
-                <span class="eng-dot"></span>
-                <code>forever.init({ city: "Rohtas, Bihar" })</code>
-              </div>
+            <p class="invocation-hindi" id="invocationText">॥ शुभ विवाह • सस्नेह निमंत्रण ॥</p>
 
-              <p class="invocation-hindi" id="invocationText">॥ शुभ विवाह • सस्नेह निमंत्रण ॥</p>
-              <p class="hero-kicker" id="heroKicker">TOGETHER WITH OUR FAMILIES • सपरिवार आमंत्रण</p>
+            <h1 class="cinematic-couple-line">
+              <span class="couple-name" id="groomName">Aarav</span>
+              <span class="weds-script">Weds</span>
+              <span class="couple-name" id="brideName">Ananya</span>
+            </h1>
 
-              <!-- Couple Names + Family Lineage -->
-              <div class="couple-showcase">
-                <div class="partner-block">
-                  <span class="partner-tag">आयुष्मान् • GROOM</span>
-                  <h1 class="couple-name" id="groomName">Aarav</h1>
-                  <p class="partner-parents" id="groomFullInfo">सुपुत्र: श्रीमती मीरा देवी एवं श्री महेन्द्र सिंह</p>
-                </div>
+            <div class="gold-flare-line gold-flare-line--left"></div>
 
-                <div class="vivah-badge" aria-hidden="true">
-                  <span>संग</span>
-                </div>
+            <div class="lineage-compact">
+              <p class="partner-parents" id="groomFullInfo">सुपुत्र: श्रीमती मीरा देवी एवं श्री महेन्द्र सिंह (सासाराम, रोहतास)</p>
+              <p class="partner-parents" id="brideFullInfo">सुपुत्री: श्रीमती सुनीता देवी एवं श्री राजेश्वर प्रसाद (डेहरी-ऑन-सोन, रोहतास)</p>
+            </div>
 
-                <div class="partner-block">
-                  <span class="partner-tag">आयुष्मती • BRIDE</span>
-                  <h1 class="couple-name" id="brideName">Ananya</h1>
-                  <p class="partner-parents" id="brideFullInfo">सुपुत्री: श्रीमती सुनीता देवी एवं श्री राजेश्वर प्रसाद</p>
-                </div>
-              </div>
+            <p class="hero-subtitle" id="heroSubtitle">
+              बड़ों के आशीर्वाद और अपनों के प्यार के साथ, हम आपको इस पावन विवाह समारोह में सपरिवार पधारने का सादर निमंत्रण देते हैं।
+            </p>
+            <p class="hero-date-teaser" id="heroDateTeaser">14 DECEMBER 2026 • SASARAM, ROHTAS (BIHAR)</p>
 
-              <p class="hero-subtitle" id="heroSubtitle">
-                बड़ों के आशीर्वाद और अपनों के प्यार के साथ, हम आपको इस पावन विवाह समारोह में सपरिवार पधारने का सादर निमंत्रण देते हैं।
-              </p>
-              <p class="hero-date-teaser" id="heroDateTeaser">14 DECEMBER 2026 • SASARAM, ROHTAS (BIHAR)</p>
-
+            <div class="hero-cta-row">
               <a href="#nextSection" class="pill-btn" id="seeDetailsBtn">
                 <span>SEE INVITATION</span>
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                   <path d="M6 9l6 6 6-6" />
                 </svg>
               </a>
+
+              <!-- Switcher for Couple / Groom / Bride Photo -->
+              <div class="photo-role-tabs" role="tablist" aria-label="Spotlight photo selector">
+                <button type="button" class="role-tab is-active" data-role="couple">Couple</button>
+                <button type="button" class="role-tab" data-role="groom">Groom</button>
+                <button type="button" class="role-tab" data-role="bride">Bride</button>
+              </div>
             </div>
           </div>
 
-          <!-- Right Side Photo Frame (Bride) -->
-          <figure class="side-portrait side-portrait--right">
-            <div class="portrait-arch">
-              <img id="bridePortraitImg" src="" alt="Bride Portrait" />
+          <!-- Right Side Vignetted Photo Showcase (Cycles Couple -> Groom -> Bride with Particle Burst) -->
+          <div class="hero-right-photo">
+            <div class="photo-vignette-frame" id="photoVignetteFrame">
+              <img id="heroSpotlightImg" src="" alt="Aarav Weds Ananya" />
+              <div class="photo-vignette-mask" aria-hidden="true"></div>
             </div>
-            <figcaption class="portrait-caption" id="bridePortraitCaption">आयुष्मती • Ananya</figcaption>
-          </figure>
+            <div class="spotlight-label-wrap">
+              <span class="spotlight-dash"></span>
+              <span class="spotlight-label" id="heroSpotlightLabel">Aarav Weds Ananya</span>
+              <span class="spotlight-dash"></span>
+            </div>
+          </div>
         </div>
       </section>
 

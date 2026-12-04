@@ -21,7 +21,8 @@
 
     setText("waxMonogram", cfg.monogram);
     setText("invocationText", cfg.invocationText);
-    setText("heroKicker", cfg.heroKicker);
+    setText("familyInviteTitle", cfg.familyInviteTitle);
+    setText("familyInviteSubtitle", cfg.familyInviteSubtitle);
     setText("groomName", cfg.groomName);
     setText("groomFullInfo", cfg.groomFullInfo);
     setText("brideName", cfg.brideName);
@@ -63,41 +64,84 @@
     setText("galleryYear", cfg.galleryYear);
     setText("galleryTitle", cfg.galleryTitle);
 
-    // Side Portraits on First Page (Luminous Sapphire & Gold Glass Style)
-    const makePortraitSvg = (roleLabel, name, bgStart, bgEnd) => {
+    // Cinematic Hero Photo Spotlight (Couple / Groom / Bride)
+    const makeSpotlightSvg = (title, subtitle, bg1, bg2) => {
       const svg = `
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 320">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 440">
           <defs>
-            <linearGradient id="pbg" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="${bgStart}"/>
-              <stop offset="100%" stop-color="${bgEnd}"/>
+            <linearGradient id="sbg" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="${bg1}"/>
+              <stop offset="100%" stop-color="${bg2}"/>
             </linearGradient>
-            <radialGradient id="halo" cx="50%" cy="40%" r="55%">
-              <stop offset="0%" stop-color="rgba(255,232,163,0.35)"/>
-              <stop offset="100%" stop-color="rgba(255,232,163,0)"/>
+            <radialGradient id="sglow" cx="50%" cy="42%" r="55%">
+              <stop offset="0%" stop-color="rgba(255,234,168,0.34)"/>
+              <stop offset="100%" stop-color="rgba(255,234,168,0)"/>
             </radialGradient>
           </defs>
-          <rect width="240" height="320" fill="url(#pbg)"/>
-          <circle cx="120" cy="128" r="95" fill="url(#halo)"/>
-          <circle cx="120" cy="128" r="70" fill="none" stroke="#FFE8A3" stroke-width="1.2" stroke-dasharray="4 4" opacity="0.5"/>
-          <circle cx="120" cy="108" r="28" fill="#FFE8A3" opacity="0.92"/>
-          <path d="M72,220 C72,162 168,162 168,220 Z" fill="#FFE8A3" opacity="0.88"/>
-          <text x="120" y="262" text-anchor="middle" fill="#64DFDF" font-family="monospace" font-size="11" letter-spacing="2">&lt;${roleLabel} /&gt;</text>
-          <text x="120" y="288" text-anchor="middle" fill="#FFE8A3" font-family="Georgia, serif" font-size="22" font-style="italic">${name}</text>
+          <rect width="480" height="440" fill="url(#sbg)"/>
+          <circle cx="240" cy="185" r="155" fill="url(#sglow)"/>
+          <circle cx="240" cy="185" r="118" fill="none" stroke="#FFEAA8" stroke-width="1.3" stroke-dasharray="5 5" opacity="0.45"/>
+          <circle cx="205" cy="148" r="32" fill="#FFEAA8" opacity="0.9"/>
+          <path d="M150,275 C150,205 260,205 260,275 Z" fill="#FFEAA8" opacity="0.86"/>
+          <circle cx="278" cy="156" r="29" fill="#FFF8EE" opacity="0.92"/>
+          <path d="M225,275 C225,212 330,212 330,275 Z" fill="#FFF8EE" opacity="0.88"/>
+          <text x="240" y="334" text-anchor="middle" fill="#FFEAA8" font-family="Georgia, serif" font-size="26" font-style="italic">${title}</text>
+          <text x="240" y="366" text-anchor="middle" fill="#D6C7AD" font-family="monospace" font-size="13" letter-spacing="2">${subtitle}</text>
         </svg>`;
       return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg)}`;
     };
 
-    const groomImg = document.getElementById("groomPortraitImg");
-    const brideImg = document.getElementById("bridePortraitImg");
-    if (groomImg) {
-      groomImg.src = cfg.groomPhotoUrl || makePortraitSvg("GROOM", cfg.groomName, "#1B2554", "#0A0E24");
+    const spotlightData = {
+      couple: {
+        src: cfg.couplePhotoUrl || makeSpotlightSvg(`${cfg.groomName} Weds ${cfg.brideName}`, "14 • 12 • 2026", "#2A1D0F", "#090603"),
+        label: `${cfg.groomName} Weds ${cfg.brideName}`,
+      },
+      groom: {
+        src: cfg.groomPhotoUrl || makeSpotlightSvg(cfg.groomName, "- GROOM -", "#24170B", "#090603"),
+        label: `- Groom • ${cfg.groomName} -`,
+      },
+      bride: {
+        src: cfg.bridePhotoUrl || makeSpotlightSvg(cfg.brideName, "- BRIDE -", "#2D1C0E", "#090603"),
+        label: `- Bride • ${cfg.brideName} -`,
+      },
+    };
+
+    const spotlightImg = document.getElementById("heroSpotlightImg");
+    const spotlightLabel = document.getElementById("heroSpotlightLabel");
+    const photoFrame = document.getElementById("photoVignetteFrame");
+    const roleTabs = document.querySelectorAll(".role-tab");
+    const roles = ["couple", "groom", "bride"];
+    let currentRoleIdx = 0;
+
+    function setSpotlightRole(role) {
+      const item = spotlightData[role];
+      if (!item || !spotlightImg) return;
+      if (photoFrame) photoFrame.classList.add("is-swapping");
+      window.setTimeout(() => {
+        spotlightImg.src = item.src;
+        spotlightImg.alt = item.label;
+        if (spotlightLabel) spotlightLabel.textContent = item.label;
+        if (photoFrame) photoFrame.classList.remove("is-swapping");
+      }, 220);
+
+      roleTabs.forEach((tab) => {
+        tab.classList.toggle("is-active", tab.dataset.role === role);
+      });
     }
-    if (brideImg) {
-      brideImg.src = cfg.bridePhotoUrl || makePortraitSvg("BRIDE", cfg.brideName, "#222C62", "#0D122C");
-    }
-    setText("groomPortraitCaption", `आयुष्मान् • ${cfg.groomName}`);
-    setText("bridePortraitCaption", `आयुष्मती • ${cfg.brideName}`);
+
+    roleTabs.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        const idx = roles.indexOf(tab.dataset.role);
+        if (idx !== -1) currentRoleIdx = idx;
+        setSpotlightRole(tab.dataset.role);
+      });
+    });
+
+    setSpotlightRole("couple");
+    window.setInterval(() => {
+      currentRoleIdx = (currentRoleIdx + 1) % roles.length;
+      setSpotlightRole(roles[currentRoleIdx]);
+    }, 4500);
 
     document.title = `शुभ विवाह — ${cfg.groomName} & ${cfg.brideName}`;
   }
@@ -202,11 +246,96 @@
     envelopeOverlay.classList.add("is-opened");
     shell.classList.add("is-revealed");
     startMusic();
+    runCinematicHeroIntro();
 
     window.setTimeout(() => {
       shell.classList.remove("is-locked");
       envelopeOverlay.style.display = "none";
     }, 1450);
+  }
+
+  // ----------------------------------------------------------
+  // 3B. Cinematic Golden Particle Heart & Intro Sequence
+  // ----------------------------------------------------------
+  function runCinematicHeroIntro() {
+    const overlay = document.getElementById("heroIntroOverlay");
+    const slideOne = document.getElementById("introSlideOne");
+    const slideTwo = document.getElementById("introSlideTwo");
+    const stage = document.getElementById("heroCinematicStage");
+    const fxCanvas = document.getElementById("heroFxCanvas");
+
+    if (fxCanvas) {
+      const ctx = fxCanvas.getContext("2d");
+      const resizeFx = () => {
+        fxCanvas.width = fxCanvas.offsetWidth * window.devicePixelRatio;
+        fxCanvas.height = fxCanvas.offsetHeight * window.devicePixelRatio;
+        ctx.setTransform(window.devicePixelRatio, 0, 0, window.devicePixelRatio, 0, 0);
+      };
+      resizeFx();
+      window.addEventListener("resize", resizeFx);
+
+      const heartDots = [];
+      for (let t = 0; t < Math.PI * 2; t += 0.045) {
+        const hx = 16 * Math.pow(Math.sin(t), 3);
+        const hy = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t));
+        heartDots.push({
+          hx,
+          hy,
+          jitterX: (Math.random() - 0.5) * 18,
+          jitterY: (Math.random() - 0.5) * 18,
+          r: 1 + Math.random() * 2.2,
+          phase: Math.random() * Math.PI * 2,
+        });
+      }
+
+      const startTime = performance.now();
+      function animateHeart(now) {
+        const elapsed = (now - startTime) / 1000;
+        const w = fxCanvas.offsetWidth;
+        const h = fxCanvas.offsetHeight;
+        ctx.clearRect(0, 0, w, h);
+
+        // Draw sweeping golden particle heart between 1.8s and 5.2s
+        if (elapsed > 1.6 && elapsed < 5.8) {
+          const progress = Math.min(1, (elapsed - 1.6) / 1.8);
+          const fadeOut = elapsed > 4.2 ? Math.max(0, 1 - (elapsed - 4.2) / 1.5) : 1;
+          const scale = Math.min(w, h) * 0.017;
+          const cx = w / 2;
+          const cy = h / 2;
+
+          const count = Math.floor(heartDots.length * progress);
+          for (let i = 0; i < count; i++) {
+            const d = heartDots[i];
+            const px = cx + d.hx * scale + d.jitterX * (1 - fadeOut * 0.4);
+            const py = cy + d.hy * scale + d.jitterY * (1 - fadeOut * 0.4);
+            const alpha = fadeOut * (0.45 + 0.5 * Math.sin(elapsed * 4 + d.phase));
+            ctx.beginPath();
+            ctx.arc(px, py, d.r, 0, Math.PI * 2);
+            ctx.fillStyle = `rgba(255, 234, 168, ${alpha.toFixed(3)})`;
+            ctx.fill();
+          }
+        }
+
+        if (elapsed < 6.0) {
+          requestAnimationFrame(animateHeart);
+        } else {
+          ctx.clearRect(0, 0, w, h);
+        }
+      }
+      requestAnimationFrame(animateHeart);
+    }
+
+    if (!overlay || !slideOne || !slideTwo || !stage) return;
+
+    window.setTimeout(() => {
+      slideOne.classList.remove("is-active");
+      slideTwo.classList.add("is-active");
+    }, 1800);
+
+    window.setTimeout(() => {
+      overlay.classList.add("is-done");
+      stage.classList.add("is-visible");
+    }, 3900);
   }
 
   envelopeOverlay.addEventListener("click", openEnvelope);

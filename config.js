@@ -10,12 +10,15 @@ const INVITATION_CONFIG = {
   monogram: "A & A",
 
   // Couple & Family Lineage (Rohtas, Bihar)
+  familyInviteTitle: "Singh & Prasad Family",
+  familyInviteSubtitle: "Heartily Invites You",
   groomName: "Aarav",
   groomFullInfo: "सुपुत्र: श्रीमती मीरा देवी एवं श्री महेन्द्र सिंह\n(सासाराम, रोहतास, बिहार)",
   groomPhotoUrl: "", // e.g. "photos/groom.jpg"
   brideName: "Ananya",
   brideFullInfo: "सुपुत्री: श्रीमती सुनीता देवी एवं श्री राजेश्वर प्रसाद\n(डेहरी-ऑन-सोन, रोहतास, बिहार)",
   bridePhotoUrl: "", // e.g. "photos/bride.jpg"
+  couplePhotoUrl: "", // e.g. "photos/couple.jpg"
 
   // Hero Text (Professional Hinglish + Hindi)
   heroKicker: "TOGETHER WITH OUR FAMILIES • सपरिवार आमंत्रण",
